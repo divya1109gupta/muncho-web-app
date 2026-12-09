@@ -12,7 +12,7 @@
 html,body{margin:0}
 body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;background:radial-gradient(60% 50% at 8% 0%,rgba(185,104,80,.16),transparent 70%),radial-gradient(55% 50% at 100% 100%,rgba(130,151,137,.22),transparent 70%),var(--ivory);color:var(--plum);font-family:Jost,system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px)}
 header{display:flex;align-items:center;gap:12px;padding:22px clamp(18px,4vw,44px)}
-.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.3em;color:var(--plum)}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px;letter-spacing:.3em;color:var(--plum);cursor:pointer}
 main{flex:1;display:grid;place-items:center;padding:12px 16px 28px}
 .stage{position:relative;width:100%;max-width:460px;display:grid;gap:18px}
 .card{position:relative;background:var(--white);border-radius:28px;padding:36px clamp(22px,5vw,38px) 30px;box-shadow:0 30px 60px -28px rgba(48,32,57,.35),0 2px 0 rgba(201,166,107,.35);border:1px solid rgba(201,166,107,.35)}
@@ -27,6 +27,7 @@ label{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase
 .fg.bad .in{border-color:var(--terra);box-shadow:0 0 0 4px rgba(185,104,80,.12)}
 input{font:inherit;font-size:16px;color:var(--plum);background:transparent;border:0;outline:0;width:100%;padding:14px 16px;border-radius:14px}
 input::placeholder{color:rgba(48,32,57,.38)}
+input:disabled{color:rgba(48,32,57,.55);cursor:not-allowed}
 .pre{display:flex;align-items:center;padding:0 12px 0 16px;border-right:1px solid var(--line);font-weight:500;color:var(--plum);white-space:nowrap}
 .err{margin:6px 2px 0;font-size:13px;color:var(--terra);min-height:0}
 .btn{position:relative;width:100%;border:0;border-radius:999px;padding:16px;margin-top:6px;font:inherit;font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:var(--ivory);background:linear-gradient(135deg,#3E2A4B,var(--plum));cursor:pointer;box-shadow:0 14px 26px -12px rgba(48,32,57,.7),inset 0 0 0 1px rgba(201,166,107,.6);transition:transform .15s,box-shadow .15s}
@@ -68,6 +69,7 @@ footer p{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600
 footer i{flex:1;max-width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}footer i:last-child{transform:scaleX(-1)}
 #hdr{margin-left:auto;display:flex;align-items:center;gap:6px}
 .wbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--gold);background:#fff;color:var(--plum);border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 8px 18px -10px rgba(48,32,57,.5)}
+.avbtn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);background:var(--plum);color:var(--gold);font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:18px;display:grid;place-items:center;cursor:pointer}
 .lnk{background:none;border:0;font:inherit;color:var(--terra);font-weight:600;cursor:pointer;padding:6px}
 #app{flex:1;padding:6px 16px 30px}.wrap{max-width:1040px;margin:0 auto}
 .ph{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(30px,6vw,46px);line-height:1.05;margin:0 0 16px;font-weight:600}
@@ -119,15 +121,21 @@ input[type=range]{accent-color:var(--terra);padding:0;width:100%}
 .mini{width:54px;height:62px;border-radius:14px;display:grid;place-items:center;flex:none}.mini svg{height:50px}
 .qt{display:flex;align-items:center;gap:10px}.qt button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--plum);font-size:18px;cursor:pointer}
 .cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 32px));background:var(--plum);color:var(--ivory);border-radius:999px;padding:12px 14px 12px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 20px 40px -12px rgba(0,0,0,.5);z-index:10}.cbar small{opacity:.75}
+.actb{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(135deg,#3B2748,var(--plum));color:var(--ivory);border:1px solid var(--gold);border-radius:22px;padding:14px 18px;margin-bottom:16px;box-shadow:0 18px 34px -22px rgba(48,32,57,.8)}
+.pbox{background:#FFFDF9;border:2px dashed var(--gold);border-radius:20px;padding:18px;text-align:center;margin:14px 0}
+.pcode{font-family:"Cormorant Garamond",Georgia,serif;font-size:46px;font-weight:600;letter-spacing:.22em;padding-left:.22em;color:var(--plum);line-height:1.1}
+.ordr{cursor:pointer;transition:background .15s}.ordr:hover{background:#FFFDF9}
+.pcard{background:linear-gradient(160deg,#3B2748,var(--plum));color:var(--ivory);border:1px solid var(--gold);border-radius:26px;padding:24px;box-shadow:0 24px 44px -24px rgba(48,32,57,.8);margin-bottom:16px}
+.pav{width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--plum);font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;display:grid;place-items:center;margin-bottom:12px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <header>
- <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#302039"/><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A66B" stroke-width="1"/><path d="M11 28V13l9 10 9-10v15" fill="none" stroke="#C9A66B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9.5" r="1.8" fill="#B96850"/></svg>
- <span class="brand">MUNCHO</span>
- <div id="hdr" hidden><button class="lnk" onclick="location.hash='cafes'">Cafes</button><button class="wbtn" onclick="location.hash='wallet'" aria-label="Open wallet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#302039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2" fill="#C9A66B"/></svg><b id="wbal">0</b></button><button class="lnk" onclick="out()">Sign out</button></div>
+ <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" style="cursor:pointer" onclick="if(!$('app').hidden)location.hash='home'"><circle cx="20" cy="20" r="19" fill="#302039"/><circle cx="20" cy="20" r="17" fill="none" stroke="#C9A66B" stroke-width="1"/><path d="M11 28V13l9 10 9-10v15" fill="none" stroke="#C9A66B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="9.5" r="1.8" fill="#B96850"/></svg>
+ <span class="brand" onclick="if(!$('app').hidden)location.hash='home'">MUNCHO</span>
+ <div id="hdr" hidden><button class="lnk" onclick="location.hash='cafes'">Cafes</button><button class="wbtn" onclick="location.hash='wallet'" aria-label="Open wallet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#302039" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16" cy="14.5" r="1.2" fill="#C9A66B"/></svg><b id="wbal">0</b></button><button class="avbtn" id="avbtn" onclick="location.hash='profile'" aria-label="Open profile" title="Profile">M</button></div>
 </header>
 <main id="authMain">
 <div class="stage">
@@ -190,6 +198,7 @@ input[type=range]{accent-color:var(--terra);padding:0;width:100%}
 </main>
 <main id="app" hidden><div class="wrap">
 <section id="v-home" hidden>
+ <div id="actOrd" class="actb" hidden></div>
  <p class="eyebrow" id="hi"></p><h1 class="ph">What are you sipping today?</h1>
  <div class="sr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A66B" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search a drink or a cafe…" autocomplete="off" aria-label="Search drinks or cafes"></div>
  <div id="res" hidden></div>
@@ -212,7 +221,33 @@ input[type=range]{accent-color:var(--terra);padding:0;width:100%}
  <div class="sts" id="sts"></div>
  <div class="bx"><p class="h2">Monthly credit usage</p><div class="bars" id="bars"></div></div>
  <div class="tp"><div class="bx"><p class="h2" style="margin-bottom:6px">Top-up history</p><div id="th"></div><button class="btn" style="margin-top:14px" onclick="location.hash='topup'">Top up credits</button></div><div class="bx"><p class="h2" style="margin-bottom:6px">Recent orders</p><div id="uh"></div></div></div>
-</section></div></main>
+</section>
+<section id="v-profile" hidden><button class="back" onclick="location.hash='home'">← Back to home</button><h1 class="ph">Your profile</h1>
+ <div class="tp">
+  <div class="pcard">
+   <div class="pav" id="pav">M</div>
+   <p class="eyebrow" style="color:var(--gold);margin-bottom:4px">Muncho Circle Member</p>
+   <p class="h2" id="pname" style="color:var(--ivory);margin-bottom:4px">Member</p>
+   <p class="m" id="pemail" style="color:rgba(247,240,230,.75);margin-bottom:16px"></p>
+   <div class="tr" style="border-color:rgba(201,166,107,.25)"><span>Available balance</span><b style="color:var(--gold)" id="pcred">0 credits</b></div>
+   <div class="tr" style="border-color:rgba(201,166,107,.25)"><span>Total orders placed</span><b id="pords">0</b></div>
+   <div class="tr" style="border:0"><span>Member since</span><span id="psince">—</span></div>
+  </div>
+  <div class="bx">
+   <p class="h2" style="margin-bottom:6px">Edit details</p>
+   <p class="m" style="margin-bottom:16px">Keep your name and phone number up to date for counter pickups.</p>
+   <div class="banner e" id="pbanner" role="alert" hidden></div>
+   <form id="pf" novalidate>
+    <div class="fg" id="g-pname"><label for="edit-name">Full name</label><div class="in"><input id="edit-name" autocomplete="name" placeholder="e.g. Aarav Sharma" maxlength="60"></div><p class="err" id="e-pname"></p></div>
+    <div class="fg" id="g-pphone"><label for="edit-phone">Phone number</label><div class="in"><span class="pre">+91</span><input id="edit-phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="98765 43210" maxlength="18"></div><p class="err" id="e-pphone"></p></div>
+    <div class="fg"><label for="edit-email">Email address</label><div class="in"><input id="edit-email" disabled></div><p class="m" style="margin-top:6px">Your login email cannot be changed here.</p></div>
+    <button class="btn" id="psave" type="submit"><span>Save changes</span><span class="sp"></span></button>
+   </form>
+   <button class="btn sec" style="margin-top:12px" type="button" onclick="out()">Sign out</button>
+  </div>
+ </div>
+</section>
+</div></main>
 <div class="md" id="md" hidden role="dialog" aria-modal="true"><div class="mc" id="mc"></div></div><div class="toast" id="ts" hidden></div>
 <footer><i></i><p>SIP MORE. EXPLORE MORE.</p><i></i></footer>
 
@@ -234,7 +269,7 @@ function setMode(m){mode=m;var s=m==="signup";$("g-name").hidden=$("g-phone").hi
  $("sw").innerHTML=s?'Already have an account? <a href="#" id="tg">Log in</a>':'New to Muncho? <a href="#" id="tg">Create an account</a>';$("tg").onclick=tgl;$("banner").hidden=true;clr()}
 function tgl(e){e.preventDefault();setMode(mode==="signup"?"login":"signup")}
 function clr(){["name","email","phone","code"].forEach(function(k){err(k,"")})}
-function err(k,m){var g=$("g-"+k);g.classList.toggle("bad",!!m);$("e-"+k).textContent=m;$(k).setAttribute("aria-invalid",m?"true":"false");$(k).setAttribute("aria-describedby","e-"+k)}
+function err(k,m){var g=$("g-"+k);if(!g)return;g.classList.toggle("bad",!!m);$("e-"+k).textContent=m;var inp=$(k)||$("edit-"+k.replace(/^p/,""));if(inp){inp.setAttribute("aria-invalid",m?"true":"false");inp.setAttribute("aria-describedby","e-"+k)}}
 function banner(id,m,t){var b=$(id);b.textContent=m;b.className="banner "+(t||"e");b.hidden=!m}
 function phoneN(v){var d=String(v).replace(/[\s\-().]/g,"");d=d.replace(/^\+?91/,"").replace(/^0/,"");return /^[6-9]\d{9}$/.test(d)?"+91"+d:null}
 var V={name:function(v){v=v.trim().replace(/\s+/g," ");return !v?"Please enter your full name.":v.length<2||v.length>60?"Name must be 2 to 60 characters.":!/^[\p{L}][\p{L}\p{M} .'’-]*$/u.test(v)?"Use letters, spaces, apostrophes or hyphens only.":""},
@@ -280,22 +315,32 @@ if(sb)sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s){w
 else{$("pv").hidden=false}
 if(!sb)banner("banner","Preview mode: authentication isn’t connected yet. Add your Supabase URL and anon key in the CONFIG block.","i");
 
-/* ---------------- App: home, top-up, wallet (Synced with Supabase) ---------------- */
+/* ---------------- App: home, top-up, wallet, pickup pass & profile ---------------- */
 var TH={Coffee:{b1:"#8A4B3A",b2:"#2A1A22",ac:"#F3D9A8",l1:"#E7C9A0",l2:"#8A5A44",e:["☕","🫘","🫘","🧊"],g:"Brewed bold. Poured smooth."},Smoothie:{b1:"#E8913F",b2:"#8A3F2A",ac:"#FFF0B3",l1:"#F4C77A",l2:"#E8913F",e:["🥭","🍍","🥭","🧊"],g:"Sunshine in a glass."},Tea:{b1:"#5E7B68",b2:"#1F3328",ac:"#D9F2A8",l1:"#D3E0CB",l2:"#829789",e:["🍃","🌿","🍃","🧊"],g:"Find your green moment."},Juice:{b1:"#B03A5A",b2:"#40122A",ac:"#FFD6E0",l1:"#E9A0B0",l2:"#9B3F5A",e:["🍓","🍉","🌿","🧊"],g:"Fresh, cold, unbothered."},Chocolate:{b1:"#7A4A3A",b2:"#24120E",ac:"#FFD08A",l1:"#D9A98A",l2:"#6E3B3B",e:["🍫","☕","🍫","🧊"],g:"Dark, rich, indulgent."}};
 var CAF=[{n:"Brew &amp; Bean",a:"0.4 km",r:4.8,v:3200},{n:"The Juice Lab",a:"0.9 km",r:4.6,v:2400},{n:"Sage &amp; Steam",a:"1.2 km",r:4.9,v:1500},{n:"Cocoa Room",a:"1.8 km",r:4.7,v:2800}];
 var DR=[["Iced Hazelnut Latte",0,70,1240,"Coffee","LATTE"],["Cold Brew Tonic",0,80,910,"Coffee","BREW"],["Cappuccino",0,60,640,"Coffee","CAPPA"],["Mango Passion Smoothie",1,65,1105,"Smoothie","MANGO"],["Berry Blush Cooler",1,60,860,"Juice","BERRY"],["Watermelon Mint Fizz",1,55,730,"Juice","MELON"],["Matcha Cloud Latte",2,75,980,"Tea","MATCHA"],["Jasmine Iced Tea",2,50,520,"Tea","JASMINE"],["Masala Chai",2,40,610,"Tea","CHAI"],["Belgian Hot Chocolate",3,85,820,"Chocolate","COCOA"],["Caramel Frappe",3,90,790,"Coffee","CARAMEL"],["Brownie Shake",3,95,560,"Chocolate","BROWNIE"]];
-var PL=[[900,400,"#B96850",""],[1349,650,"#C9A66B","Most loved"],[1999,1000,"#829789",""]],CH=[50,100,200,250,300,500],A={cred:0,top:[],use:[]},UID="preview",T={n:100,p:2},CK=null,K={id:-1,q:{}},BI=0;
+var PL=[[900,400,"#B96850",""],[1349,650,"#C9A66B","Most loved"],[1999,1000,"#829789",""]],CH=[50,100,200,250,300,500],A={cred:0,top:[],use:[]},UID="preview",UPH="",UEM="",USINCE=null,T={n:100,p:2},CK=null,K={id:-1,q:{}},BI=0;
 var BSI=DR.map(function(_,i){return i}).sort(function(a,b){return DR[b][3]-DR[a][3]}).slice(0,5);
 function cn(i){return CAF[i].n.replace(/&amp;/g,"&")}
 function inr(n){return "₹"+n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fd(t){return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
-function sv(){if(!sb||UID==="preview"){try{localStorage.setItem("mu_"+UID,JSON.stringify(A))}catch(e){}}$("wbal").textContent=A.cred}
+function ft(t){return new Date(t).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}
+function syncUserUI(){
+  $("wbal").textContent=A.cred;
+  var ini=(window.UN||UEM||"M").trim().charAt(0).toUpperCase()||"M";
+  $("avbtn").textContent=ini;
+}
+function sv(){if(!sb||UID==="preview"){try{localStorage.setItem("mu_"+UID,JSON.stringify(A))}catch(e){}}syncUserUI()}
 function tst(m){var e=$("ts");e.textContent=m;e.hidden=false;clearTimeout(tst.h);tst.h=setTimeout(function(){e.hidden=true},2600)}
+function esc(s){return String(s||"").replace(/[<>&"]/g,function(c){return{"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]})}
 
 async function enterApp(u){
   var m=(u&&u.user_metadata)||{};
   UID=(u&&u.id)||"preview";
   window.UN=m.full_name||"";
+  UPH=m.phone||"";
+  UEM=(u&&u.email)||"preview@muncho.in";
+  USINCE=(u&&u.created_at)?new Date(u.created_at).getTime():Date.now();
   A={cred:0,top:[],use:[]};
   $("authMain").hidden=true;$("app").hidden=false;$("hdr").hidden=false;sv();route();
 
@@ -305,6 +350,7 @@ async function enterApp(u){
       if(pr.data){
         A.cred=pr.data.credits||0;
         if(pr.data.full_name)window.UN=pr.data.full_name;
+        if(pr.data.phone)UPH=pr.data.phone;
       }else{
         await sb.from("profiles").upsert({id:u.id,full_name:m.full_name||"",phone:m.phone||"",credits:0});
       }
@@ -314,7 +360,7 @@ async function enterApp(u){
         tx.data.forEach(function(row){
           var ts=new Date(row.created_at).getTime();
           if(row.type==="topup")A.top.push({d:ts,cr:row.credits,amt:Number(row.amount||0),l:row.label});
-          if(row.type==="order")A.use.push({d:ts,cr:row.credits,n:row.label,c:row.cafe||""});
+          if(row.type==="order")A.use.push({id:row.id,d:ts,cr:row.credits,n:row.label,c:row.cafe||"",code:row.pickup_code||"",st:row.status||"picked_up"});
         });
       }
       sv();route();
@@ -327,8 +373,8 @@ async function enterApp(u){
 
 async function out(){if(sb)await sb.auth.signOut();window.US=null;$("app").hidden=true;$("hdr").hidden=true;$("authMain").hidden=false;show("auth");setMode("login");location.hash=""}
 $("pvl").onclick=function(e){e.preventDefault();window.US=null;enterApp(null)};
-function route(){if($("app").hidden)return;var h=location.hash.slice(1),m=/^cafe-(\d)$/.exec(h),v=m?"menu":(h==="topup"||h==="wallet"||h==="cafes")?h:"home";["home","cafes","menu","topup","wallet"].forEach(function(x){$("v-"+x).hidden=x!==v});
- if(v==="home")home();if(v==="cafes")cafes();if(v==="menu")menu(+m[1]);if(v==="topup")topup();if(v==="wallet")wallet();scrollTo(0,0)}
+function route(){if($("app").hidden)return;var h=location.hash.slice(1),m=/^cafe-(\d)$/.exec(h),v=m?"menu":(h==="topup"||h==="wallet"||h==="cafes"||h==="profile")?h:"home";["home","cafes","menu","topup","wallet","profile"].forEach(function(x){$("v-"+x).hidden=x!==v});
+ if(v==="home")home();if(v==="cafes")cafes();if(v==="menu")menu(+m[1]);if(v==="topup")topup();if(v==="wallet")wallet();if(v==="profile")profile();scrollTo(0,0)}
 addEventListener("hashchange",route);
 function glass(c1,c2){return '<svg viewBox="0 0 80 110" aria-hidden="true"><path d="M12 12H68L62 100Q61 106 55 106H25Q19 106 18 100Z" fill="rgba(255,255,255,.55)"/><path d="M15 38H65L62 100Q61 106 55 106H25Q19 106 18 100Z" fill="'+c2+'"/><path d="M15 38H65L64 54H16Z" fill="'+c1+'"/><rect x="26" y="58" width="14" height="14" rx="3" fill="#fff" opacity=".35" transform="rotate(-10 33 65)"/><rect x="9" y="8" width="62" height="7" rx="3.5" fill="#C9A66B"/><rect x="20" y="20" width="5" height="70" rx="2.5" fill="#fff" opacity=".5"/></svg>'}
 function order_(){return CAF.map(function(_,i){return i}).sort(function(a,b){return CAF[b].v-CAF[a].v||CAF[b].r-CAF[a].r})}
@@ -337,7 +383,35 @@ function bsx(){var i=BSI[BI],d=DR[i],t=TH[d[4]],e=$("bsx"),s=e.style;s.setProper
  e.innerHTML='<div class="bw" aria-hidden="true">'+d[5]+'</div><div class="bst">'+glass(t.l1,t.l2)+["left:6%;top:12%","right:8%;top:6%","left:2%;bottom:14%","right:4%;bottom:10%"].map(function(p,j){return '<span class="fl" style="'+p+';animation-delay:'+j*.8+'s">'+t.e[j]+'</span>'}).join("")+'</div><div class="bi"><p class="tg2">'+t.g+'</p><h3>'+d[0]+'</h3><p class="m2">'+cn(d[1])+' · '+d[3]+' sold</p><div class="rw"><b>'+d[2]+' credits</b><button class="sm go" onclick="location.hash=\'cafe-'+d[1]+'\'">Order at this cafe</button></div></div><div class="sws">'+BSI.map(function(k,j){var tt=TH[DR[k][4]];return '<button class="sw2'+(j===BI?" on":"")+'" style="background:'+tt.l2+'" aria-label="'+DR[k][0]+'" onclick="BI='+j+';bsx()">'+tt.e[0]+'</button>'}).join("")+'</div>'}
 function bn(d){BI=(BI+d+BSI.length)%BSI.length;bsx()}
 (function(){var e=$("bsx"),x0=0;e.ontouchstart=function(t){x0=t.touches[0].clientX};e.ontouchend=function(t){var d=t.changedTouches[0].clientX-x0;if(Math.abs(d)>40)bn(d<0?1:-1)}})();
-function home(){var n=(window.UN||"").split(" ")[0];$("hi").textContent=n?"Hello, "+n:"Welcome";bsx();
+
+function renderAct(){
+  var b=$("actOrd"),idx=-1;
+  for(var i=A.use.length-1;i>=0;i--){if(A.use[i].st==="active"&&A.use[i].code){idx=i;break}}
+  if(idx<0){b.hidden=true;return}
+  var o=A.use[idx];
+  b.hidden=false;
+  b.innerHTML='<div><span style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600">Ready at counter · #'+esc(o.code)+'</span><div style="font-weight:600;margin-top:2px">'+esc(o.n)+'</div><small style="opacity:.8">'+esc(o.c)+'</small></div><button class="sm go" style="background:var(--gold)!important;flex:none" onclick="openPass('+idx+')">Show code</button>';
+}
+
+function openPass(idx){
+  var o=A.use[idx];if(!o)return;
+  var act=o.st==="active";
+  $("mc").innerHTML='<p class="eyebrow" style="margin-bottom:4px">'+(act?"Ready for pickup":"Order collected")+'</p><p class="h2">'+esc(o.c)+'</p><div class="pbox"><div style="font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--terra);font-weight:600;margin-bottom:4px">Counter pickup code</div><div class="pcode">'+esc(o.code||"----")+'</div><div class="m" style="margin-top:4px">Show this code at the barista counter</div></div><div class="tr"><span>Order</span><b>'+esc(o.n)+'</b></div><div class="tr"><span>Credits paid</span><b>'+o.cr+' credits</b></div><div class="tr" style="border:0"><span>Placed</span><span>'+fd(o.d)+' · '+ft(o.d)+'</span></div>'+(act?'<button class="btn" id="pkBtn" style="margin-top:12px" onclick="markPicked('+idx+')">I’ve picked up my order<span class="sp"></span></button>':'')+'<button class="lnk" style="width:100%;margin-top:8px" onclick="$(\'md\').hidden=true">Close</button>';
+  $("md").hidden=false;
+}
+
+async function markPicked(idx){
+  var o=A.use[idx];if(!o)return;
+  var b=$("pkBtn");if(b){b.classList.add("load");b.disabled=true}
+  if(sb && window.US && o.id){
+    var r=await sb.from("transactions").update({status:"picked_up"}).eq("id",o.id);
+    if(r.error){if(b){b.classList.remove("load");b.disabled=false}tst("Could not update order status.");return}
+  }
+  A.use.forEach(function(x){if(x.code&&x.code===o.code&&x.d===o.d)x.st="picked_up"});
+  sv();$("md").hidden=true;tst("Enjoy your drink!");renderAct();if(!$("v-wallet").hidden)wallet();
+}
+
+function home(){var n=(window.UN||"").split(" ")[0];$("hi").textContent=n?"Hello, "+n:"Welcome";renderAct();bsx();
  $("plans").innerHTML=PL.map(function(p,i){return '<div class="pl'+(p[3]?" pop":"")+'" style="--c:'+p[2]+'">'+(p[3]?'<span class="tg">'+p[3]+'</span>':'')+'<div class="pr">₹'+p[0].toLocaleString("en-IN")+'</div><div class="cc">'+p[1]+' credits</div><p>Use at every partner cafe</p><button class="sm" onclick="plan('+i+')">Choose plan</button></div>'}).join("");
  $("cfp").innerHTML=order_().slice(0,3).map(function(i,k){return cc(i,k)}).join("");srch()}
 function srch(){var q=$("q").value.trim().toLowerCase(),r=$("res");$("hm").hidden=!!q;r.hidden=!q;if(!q)return;var pl=function(t){return t.replace(/&amp;/g,"&").toLowerCase()};
@@ -355,20 +429,21 @@ async function placeOrder(){
   var x=tot();
   if(A.cred<x[1]){tst("Not enough credits. Top up to place this order.");location.hash="topup";return}
   var btn=$("ordBtn");if(btn)btn.disabled=true;
-  var newCred=A.cred-x[1],now=Date.now(),rows=[],items=[];
+  var newCred=A.cred-x[1],now=Date.now(),rows=[],items=[],pcode=String(Math.floor(1000+Math.random()*9000)),cf=cn(K.id);
   for(var k in K.q){
-    var cr=K.q[k]*DR[k][2],lbl=DR[k][0]+" × "+K.q[k],cf=cn(K.id);
-    items.push({d:now,cr:cr,n:lbl,c:cf});
-    rows.push({user_id:UID,type:"order",credits:cr,amount:0,label:lbl,cafe:cf});
+    var cr=K.q[k]*DR[k][2],lbl=DR[k][0]+" × "+K.q[k];
+    items.push({d:now,cr:cr,n:lbl,c:cf,code:pcode,st:"active"});
+    rows.push({user_id:UID,type:"order",credits:cr,amount:0,label:lbl,cafe:cf,pickup_code:pcode,status:"active"});
   }
   if(sb && window.US){
     var u1=await sb.from("profiles").update({credits:newCred,updated_at:new Date().toISOString()}).eq("id",UID);
-    var u2=await sb.from("transactions").insert(rows);
+    var u2=await sb.from("transactions").insert(rows).select();
     if(u1.error||u2.error){if(btn)btn.disabled=false;tst("Could not save order. Please try again.");return}
+    if(u2.data){u2.data.forEach(function(r,idx){if(items[idx])items[idx].id=r.id})}
   }
   A.use=A.use.concat(items);
   A.cred=newCred;
-  sv();K.q={};menu(K.id);tst("Order placed · "+x[1]+" credits used");
+  sv();K.q={};menu(K.id);openPass(A.use.length-1);
 }
 
 function plan(i){var p=PL[i];ck({cr:p[1],amt:p[0],l:"Plan ₹"+p[0],rows:[["Plan price","₹"+p[0].toLocaleString("en-IN")],["Credits received",p[1]+" credits"]],tot:"₹"+p[0].toLocaleString("en-IN")+".00"})}
@@ -396,8 +471,47 @@ function wallet(){var used=A.use.reduce(function(a,u){return a+u.cr},0),tot=A.to
  $("sts").innerHTML=[["Available credits",A.cred,"#B96850","#C9A66B"],["Credits used",used,"#302039","#4A2F58"],["Total topped up",tot,"#829789","#5E7266"]].map(function(x){return '<div class="stc" style="--c:'+x[2]+';--d:'+x[3]+'"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
  var ms=[],mx=1,i;for(i=5;i>=0;i--){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);var k=d.getFullYear()+"-"+d.getMonth(),v=A.use.filter(function(u){var z=new Date(u.d);return z.getFullYear()+"-"+z.getMonth()===k}).reduce(function(a,u){return a+u.cr},0);ms.push([d.toLocaleString("en-IN",{month:"short"}),v]);mx=Math.max(mx,v)}
  $("bars").innerHTML=ms.map(function(m){return '<div class="bar"><span>'+m[1]+'</span><i style="height:'+Math.max(3,m[1]/mx*100)+'%"></i><span class="m">'+m[0]+'</span></div>'}).join("");
- $("th").innerHTML=A.top.length?A.top.slice().reverse().map(function(t){return '<div class="tr"><span>'+t.l+'<br><span class="m">'+fd(t.d)+'</span></span><span style="text-align:right"><b>+'+t.cr+'</b><br><span class="m">'+inr(t.amt)+'</span></span></div>'}).join(""):'<p class="m">No top-ups yet.</p>';
- $("uh").innerHTML=A.use.length?A.use.slice().reverse().slice(0,8).map(function(u){return '<div class="tr"><span>'+u.n+'<br><span class="m">'+u.c+' · '+fd(u.d)+'</span></span><b>−'+u.cr+'</b></div>'}).join(""):'<p class="m">No orders yet. Order a drink from Home.</p>'}
+ $("th").innerHTML=A.top.length?A.top.slice().reverse().map(function(t){return '<div class="tr"><span>'+esc(t.l)+'<br><span class="m">'+fd(t.d)+'</span></span><span style="text-align:right"><b>+'+t.cr+'</b><br><span class="m">'+inr(t.amt)+'</span></span></div>'}).join(""):'<p class="m">No top-ups yet.</p>';
+ var rec=A.use.map(function(u,idx){return{u:u,idx:idx}}).reverse().slice(0,8);
+ $("uh").innerHTML=rec.length?rec.map(function(x){var u=x.u,act=u.st==="active"&&u.code;return '<div class="tr ordr" onclick="openPass('+x.idx+')"><span>'+esc(u.n)+(act?' <span class="bdg">#'+esc(u.code)+'</span>':'')+'<br><span class="m">'+esc(u.c)+' · '+fd(u.d)+'</span></span><b>−'+u.cr+'</b></div>'}).join(""):'<p class="m">No orders yet. Order a drink from Home.</p>'}
+
+function profile(){
+  var nm=(window.UN||"").trim()||"Muncho Member";
+  $("pav").textContent=nm.charAt(0).toUpperCase();
+  $("pname").textContent=nm;
+  $("pemail").textContent=UEM;
+  $("pcred").textContent=A.cred+" credits";
+  $("pords").textContent=A.use.length;
+  $("psince").textContent=USINCE?fd(USINCE):"—";
+  $("edit-name").value=window.UN||"";
+  $("edit-phone").value=String(UPH||"").replace(/^\+91/,"");
+  $("edit-email").value=UEM;
+  banner("pbanner","");err("pname","");err("pphone","");
+}
+
+$("edit-name").addEventListener("blur",function(){if(this.value)err("pname",V.name(this.value))});
+$("edit-name").addEventListener("input",function(){if($("g-pname").classList.contains("bad"))err("pname","")});
+$("edit-phone").addEventListener("blur",function(){if(this.value)err("pphone",V.phone(this.value))});
+$("edit-phone").addEventListener("input",function(){if($("g-pphone").classList.contains("bad"))err("pphone","")});
+
+$("pf").addEventListener("submit",async function(e){
+  e.preventDefault();banner("pbanner","");
+  var nVal=$("edit-name").value.trim().replace(/\s+/g," ");
+  var pRaw=$("edit-phone").value;
+  var en=V.name(nVal),ep=V.phone(pRaw);
+  err("pname",en);err("pphone",ep);
+  if(en){$("edit-name").focus();return}
+  if(ep){$("edit-phone").focus();return}
+  var pNorm=phoneN(pRaw);
+  var btn=$("psave");busy(btn,true);
+  if(sb && window.US){
+    var r1=await sb.from("profiles").update({full_name:nVal,phone:pNorm,updated_at:new Date().toISOString()}).eq("id",UID);
+    var r2=await sb.auth.updateUser({data:{full_name:nVal,phone:pNorm}});
+    if(r1.error||r2.error){busy(btn,false);banner("pbanner","Could not update profile. Please try again.");return}
+  }
+  window.UN=nVal;UPH=pNorm;
+  busy(btn,false);syncUserUI();profile();tst("Profile updated");
+});
 </script>
 </body>
 </html>
