@@ -219,7 +219,7 @@ input[type=range]{accent-color:var(--terra);padding:0;width:100%}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 /* ---- CONFIG: paste your own Supabase project values (anon key only, never the service key) ---- */
-var CFG={SUPABASE_URL:"",SUPABASE_ANON_KEY:"",AFTER_AUTH_URL:"/"};
+var CFG={SUPABASE_URL:"https://tttqdsticlmuybfjscez.supabase.co/rest/v1/",SUPABASE_ANON_KEY:"sb_publishable_Wk9crbecRDqKAHusz5LGGg_1nNyxA5v",AFTER_AUTH_URL:"/"};
 var sb=null;try{if(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}catch(e){}
 var $=function(i){return document.getElementById(i)},mode="signup",P={},cool=0;
 function show(id){["auth","verify","done"].forEach(function(x){$(x).hidden=x!==id})}
