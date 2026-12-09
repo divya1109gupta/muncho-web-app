@@ -218,9 +218,14 @@ input[type=range]{accent-color:var(--terra);padding:0;width:100%}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
-/* ---- CONFIG: paste your own Supabase project values (anon key only, never the service key) ---- */
-var CFG={SUPABASE_URL:"https://tttqdsticlmuybfjscez.supabase.co/rest/v1/",SUPABASE_ANON_KEY:"sb_publishable_Wk9crbecRDqKAHusz5LGGg_1nNyxA5v",AFTER_AUTH_URL:"/"};
-var sb=null;try{if(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}catch(e){}
+/* ---- CONFIG: paste your Supabase anon/publishable key inside SUPABASE_ANON_KEY ---- */
+var CFG = {
+  SUPABASE_URL: "https://tttqdsticlmuybfjscez.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_Wk9crbecRDqKAHusz5LGGg_1nNyxA5v",
+  AFTER_AUTH_URL: "/"
+};
+
+var sb=null;try{if(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&CFG.SUPABASE_ANON_KEY!=="PASTE_YOUR_ANON_KEY_HERE"&&window.supabase)sb=window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY)}catch(e){}
 var $=function(i){return document.getElementById(i)},mode="signup",P={},cool=0;
 function show(id){["auth","verify","done"].forEach(function(x){$(x).hidden=x!==id})}
 function setMode(m){mode=m;var s=m==="signup";$("g-name").hidden=$("g-phone").hidden=!s;$("gol").textContent=s?"Create account":"Send me a code";
@@ -275,7 +280,7 @@ if(sb)sb.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s){w
 else{$("pv").hidden=false}
 if(!sb)banner("banner","Preview mode: authentication isn’t connected yet. Add your Supabase URL and anon key in the CONFIG block.","i");
 
-/* ---------------- App: home, top-up, wallet ---------------- */
+/* ---------------- App: home, top-up, wallet (Synced with Supabase) ---------------- */
 var TH={Coffee:{b1:"#8A4B3A",b2:"#2A1A22",ac:"#F3D9A8",l1:"#E7C9A0",l2:"#8A5A44",e:["☕","🫘","🫘","🧊"],g:"Brewed bold. Poured smooth."},Smoothie:{b1:"#E8913F",b2:"#8A3F2A",ac:"#FFF0B3",l1:"#F4C77A",l2:"#E8913F",e:["🥭","🍍","🥭","🧊"],g:"Sunshine in a glass."},Tea:{b1:"#5E7B68",b2:"#1F3328",ac:"#D9F2A8",l1:"#D3E0CB",l2:"#829789",e:["🍃","🌿","🍃","🧊"],g:"Find your green moment."},Juice:{b1:"#B03A5A",b2:"#40122A",ac:"#FFD6E0",l1:"#E9A0B0",l2:"#9B3F5A",e:["🍓","🍉","🌿","🧊"],g:"Fresh, cold, unbothered."},Chocolate:{b1:"#7A4A3A",b2:"#24120E",ac:"#FFD08A",l1:"#D9A98A",l2:"#6E3B3B",e:["🍫","☕","🍫","🧊"],g:"Dark, rich, indulgent."}};
 var CAF=[{n:"Brew &amp; Bean",a:"0.4 km",r:4.8,v:3200},{n:"The Juice Lab",a:"0.9 km",r:4.6,v:2400},{n:"Sage &amp; Steam",a:"1.2 km",r:4.9,v:1500},{n:"Cocoa Room",a:"1.8 km",r:4.7,v:2800}];
 var DR=[["Iced Hazelnut Latte",0,70,1240,"Coffee","LATTE"],["Cold Brew Tonic",0,80,910,"Coffee","BREW"],["Cappuccino",0,60,640,"Coffee","CAPPA"],["Mango Passion Smoothie",1,65,1105,"Smoothie","MANGO"],["Berry Blush Cooler",1,60,860,"Juice","BERRY"],["Watermelon Mint Fizz",1,55,730,"Juice","MELON"],["Matcha Cloud Latte",2,75,980,"Tea","MATCHA"],["Jasmine Iced Tea",2,50,520,"Tea","JASMINE"],["Masala Chai",2,40,610,"Tea","CHAI"],["Belgian Hot Chocolate",3,85,820,"Chocolate","COCOA"],["Caramel Frappe",3,90,790,"Coffee","CARAMEL"],["Brownie Shake",3,95,560,"Chocolate","BROWNIE"]];
@@ -284,11 +289,43 @@ var BSI=DR.map(function(_,i){return i}).sort(function(a,b){return DR[b][3]-DR[a]
 function cn(i){return CAF[i].n.replace(/&amp;/g,"&")}
 function inr(n){return "₹"+n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function fd(t){return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
-function sv(){try{localStorage.setItem("mu_"+UID,JSON.stringify(A))}catch(e){}$("wbal").textContent=A.cred}
+function sv(){if(!sb||UID==="preview"){try{localStorage.setItem("mu_"+UID,JSON.stringify(A))}catch(e){}}$("wbal").textContent=A.cred}
 function tst(m){var e=$("ts");e.textContent=m;e.hidden=false;clearTimeout(tst.h);tst.h=setTimeout(function(){e.hidden=true},2600)}
-function enterApp(u){var m=(u&&u.user_metadata)||{};UID=(u&&u.id)||"preview";window.UN=m.full_name||"";try{var d=JSON.parse(localStorage.getItem("mu_"+UID)||"null");if(d)A=d;else A={cred:0,top:[],use:[]}}catch(e){}
- $("authMain").hidden=true;$("app").hidden=false;$("hdr").hidden=false;sv();route()}
-async function out(){if(sb)await sb.auth.signOut();$("app").hidden=true;$("hdr").hidden=true;$("authMain").hidden=false;show("auth");setMode("login");location.hash=""}
+
+async function enterApp(u){
+  var m=(u&&u.user_metadata)||{};
+  UID=(u&&u.id)||"preview";
+  window.UN=m.full_name||"";
+  A={cred:0,top:[],use:[]};
+  $("authMain").hidden=true;$("app").hidden=false;$("hdr").hidden=false;sv();route();
+
+  if(sb && u){
+    try{
+      var pr=await sb.from("profiles").select("*").eq("id",u.id).maybeSingle();
+      if(pr.data){
+        A.cred=pr.data.credits||0;
+        if(pr.data.full_name)window.UN=pr.data.full_name;
+      }else{
+        await sb.from("profiles").upsert({id:u.id,full_name:m.full_name||"",phone:m.phone||"",credits:0});
+      }
+      var tx=await sb.from("transactions").select("*").eq("user_id",u.id).order("created_at",{ascending:true});
+      if(tx.data){
+        A.top=[];A.use=[];
+        tx.data.forEach(function(row){
+          var ts=new Date(row.created_at).getTime();
+          if(row.type==="topup")A.top.push({d:ts,cr:row.credits,amt:Number(row.amount||0),l:row.label});
+          if(row.type==="order")A.use.push({d:ts,cr:row.credits,n:row.label,c:row.cafe||""});
+        });
+      }
+      sv();route();
+    }catch(e){tst("Could not sync wallet from server.")}
+  }else{
+    try{var d=JSON.parse(localStorage.getItem("mu_"+UID)||"null");if(d)A=d}catch(e){}
+    sv();route();
+  }
+}
+
+async function out(){if(sb)await sb.auth.signOut();window.US=null;$("app").hidden=true;$("hdr").hidden=true;$("authMain").hidden=false;show("auth");setMode("login");location.hash=""}
 $("pvl").onclick=function(e){e.preventDefault();window.US=null;enterApp(null)};
 function route(){if($("app").hidden)return;var h=location.hash.slice(1),m=/^cafe-(\d)$/.exec(h),v=m?"menu":(h==="topup"||h==="wallet"||h==="cafes")?h:"home";["home","cafes","menu","topup","wallet"].forEach(function(x){$("v-"+x).hidden=x!==v});
  if(v==="home")home();if(v==="cafes")cafes();if(v==="menu")menu(+m[1]);if(v==="topup")topup();if(v==="wallet")wallet();scrollTo(0,0)}
@@ -312,9 +349,28 @@ function menu(id){if(K.id!==id)K={id:id,q:{}};var c=CAF[id];$("mt").innerHTML=c.
  $("ml").innerHTML=DR.map(function(_,i){return i}).filter(function(i){return DR[i][1]===id}).map(function(i){var d=DR[i],t=TH[d[4]],q=K.q[i]||0;return '<div class="cf"><div class="mini" style="background:linear-gradient(160deg,'+t.l1+'99,'+t.l2+'44)">'+glass(t.l1,t.l2)+'</div><div style="flex:1"><b>'+d[0]+'</b><p class="m">'+d[4]+' · '+d[2]+' credits</p></div><div class="qt"><button onclick="qn('+i+',-1)" aria-label="Less">−</button><b>'+q+'</b><button onclick="qn('+i+',1)" aria-label="More">+</button></div></div>'}).join("");cbar()}
 function qn(i,d){K.q[i]=Math.max(0,Math.min(20,(K.q[i]||0)+d));if(!K.q[i])delete K.q[i];menu(K.id)}
 function tot(){var n=0,t=0;for(var k in K.q){n+=K.q[k];t+=K.q[k]*DR[k][2]}return[n,t]}
-function cbar(){var x=tot(),b=$("cb");b.hidden=!x[0];if(x[0])b.innerHTML='<span><b>'+x[0]+' item'+(x[0]>1?"s":"")+' · '+x[1]+' credits</b><br><small>Balance: '+A.cred+' credits</small></span><button class="sm go" style="background:var(--gold)!important" onclick="placeOrder()">'+(A.cred>=x[1]?"Order with credits":"Top up to order")+'</button>'}
-function placeOrder(){var x=tot();if(A.cred<x[1]){tst("Not enough credits. Top up to place this order.");location.hash="topup";return}
- for(var k in K.q)A.use.push({d:Date.now(),cr:K.q[k]*DR[k][2],n:DR[k][0]+" × "+K.q[k],c:cn(K.id)});A.cred-=x[1];sv();K.q={};menu(K.id);tst("Order placed · "+x[1]+" credits used")}
+function cbar(){var x=tot(),b=$("cb");b.hidden=!x[0];if(x[0])b.innerHTML='<span><b>'+x[0]+' item'+(x[0]>1?"s":"")+' · '+x[1]+' credits</b><br><small>Balance: '+A.cred+' credits</small></span><button class="sm go" id="ordBtn" style="background:var(--gold)!important" onclick="placeOrder()">'+(A.cred>=x[1]?"Order with credits":"Top up to order")+'</button>'}
+
+async function placeOrder(){
+  var x=tot();
+  if(A.cred<x[1]){tst("Not enough credits. Top up to place this order.");location.hash="topup";return}
+  var btn=$("ordBtn");if(btn)btn.disabled=true;
+  var newCred=A.cred-x[1],now=Date.now(),rows=[],items=[];
+  for(var k in K.q){
+    var cr=K.q[k]*DR[k][2],lbl=DR[k][0]+" × "+K.q[k],cf=cn(K.id);
+    items.push({d:now,cr:cr,n:lbl,c:cf});
+    rows.push({user_id:UID,type:"order",credits:cr,amount:0,label:lbl,cafe:cf});
+  }
+  if(sb && window.US){
+    var u1=await sb.from("profiles").update({credits:newCred,updated_at:new Date().toISOString()}).eq("id",UID);
+    var u2=await sb.from("transactions").insert(rows);
+    if(u1.error||u2.error){if(btn)btn.disabled=false;tst("Could not save order. Please try again.");return}
+  }
+  A.use=A.use.concat(items);
+  A.cred=newCred;
+  sv();K.q={};menu(K.id);tst("Order placed · "+x[1]+" credits used");
+}
+
 function plan(i){var p=PL[i];ck({cr:p[1],amt:p[0],l:"Plan ₹"+p[0],rows:[["Plan price","₹"+p[0].toLocaleString("en-IN")],["Credits received",p[1]+" credits"]],tot:"₹"+p[0].toLocaleString("en-IN")+".00"})}
 function topup(){$("chs").innerHTML=CH.map(function(n){return '<button class="ch'+(T.n===n?" on":"")+'" onclick="T.n='+n+';topup()">'+n+'</button>'}).join("");$("pv2").value=T.p;calc()}
 $("pv2").addEventListener("input",function(){T.p=+this.value;calc()});
@@ -322,7 +378,20 @@ function calc(){var b=T.n*T.p,f=b*.1,g=f*.18,t=b+f+g;T.t={b:b,f:f,g:g,t:t};$("pv
  $("sum").innerHTML='<div class="tr"><span>'+T.n+' credits × ₹'+T.p.toFixed(2)+'</span><b>'+inr(b)+'</b></div><div class="tr"><span>Platform fee (10%)</span><span>'+inr(f)+'</span></div><div class="tr"><span>GST (18% on platform fee)</span><span>'+inr(g)+'</span></div><div class="tr t"><span>Total to pay</span><span>'+inr(t)+'</span></div>';$("pay").textContent="Pay "+inr(t)}
 function payTop(){var x=T.t;ck({cr:T.n,amt:+x.t.toFixed(2),l:"Top up "+T.n+" credits",rows:[[T.n+" credits × ₹"+T.p.toFixed(2),inr(x.b)],["Platform fee (10%)",inr(x.f)],["GST (18%)",inr(x.g)],["Credits received",T.n+" credits"]],tot:inr(x.t)})}
 function ck(o){CK=o;$("mc").innerHTML='<p class="h2" style="margin-bottom:10px">Confirm payment</p>'+o.rows.map(function(r){return '<div class="tr"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join("")+'<div class="tr t"><span>Total</span><span>'+o.tot+'</span></div><p class="m" style="margin:10px 0 14px">Demo checkout: no real money is charged. Live payments need a Razorpay or Cashfree connection that confirms each payment on your server before credits are added.</p><button class="btn" id="cpay" onclick="done()">Pay '+o.tot+'<span class="sp"></span></button><button class="lnk" style="width:100%;margin-top:8px" onclick="$(\'md\').hidden=true">Cancel</button>';$("md").hidden=false}
-function done(){var b=$("cpay");b.classList.add("load");b.disabled=true;setTimeout(function(){A.cred+=CK.cr;A.top.push({d:Date.now(),cr:CK.cr,amt:CK.amt,l:CK.l});sv();$("md").hidden=true;tst(CK.cr+" credits added to your wallet");location.hash="wallet"},900)}
+
+async function done(){
+  var b=$("cpay");b.classList.add("load");b.disabled=true;
+  var newCred=A.cred+CK.cr;
+  if(sb && window.US){
+    var u1=await sb.from("profiles").update({credits:newCred,updated_at:new Date().toISOString()}).eq("id",UID);
+    var u2=await sb.from("transactions").insert({user_id:UID,type:"topup",credits:CK.cr,amount:CK.amt,label:CK.l});
+    if(u1.error||u2.error){b.classList.remove("load");b.disabled=false;tst("Could not save top-up. Please try again.");return}
+  }
+  A.cred=newCred;
+  A.top.push({d:Date.now(),cr:CK.cr,amt:CK.amt,l:CK.l});
+  sv();$("md").hidden=true;tst(CK.cr+" credits added to your wallet");location.hash="wallet";
+}
+
 function wallet(){var used=A.use.reduce(function(a,u){return a+u.cr},0),tot=A.top.reduce(function(a,u){return a+u.cr},0);
  $("sts").innerHTML=[["Available credits",A.cred,"#B96850","#C9A66B"],["Credits used",used,"#302039","#4A2F58"],["Total topped up",tot,"#829789","#5E7266"]].map(function(x){return '<div class="stc" style="--c:'+x[2]+';--d:'+x[3]+'"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>'}).join("");
  var ms=[],mx=1,i;for(i=5;i>=0;i--){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);var k=d.getFullYear()+"-"+d.getMonth(),v=A.use.filter(function(u){var z=new Date(u.d);return z.getFullYear()+"-"+z.getMonth()===k}).reduce(function(a,u){return a+u.cr},0);ms.push([d.toLocaleString("en-IN",{month:"short"}),v]);mx=Math.max(mx,v)}
