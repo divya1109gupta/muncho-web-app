@@ -78,4 +78,2004 @@
       z-index: 40;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(9, 1
+      background: rgba(9, 13, 22, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: padding 0.25s var(--ease-out-expo);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--gold);
+      background: radial-gradient(circle, rgba(229, 193, 123, 0.16), transparent 72%);
+      box-shadow: 0 0 16px rgba(229, 193, 123, 0.22);
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .brand-group:hover .brand-emblem {
+      transform: scale(1.06) rotate(-4deg);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+    }
+
+    /* Editable User Profile Badge (Top Right) */
+    .user-badge-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(229, 193, 123, 0.14), rgba(167, 139, 250, 0.12));
+      border: 1px solid var(--border-gold);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+    .user-badge-btn:hover {
+      border-color: var(--gold-bright);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(229, 193, 123, 0.2);
+    }
+
+    .user-avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(229, 193, 123, 0.2);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: var(--gold-bright);
+      flex-shrink: 0;
+    }
+
+    .user-badge-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+    }
+    .user-badge-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .user-badge-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--gold);
+    }
+    .user-edit-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+      opacity: 0.85;
+    }
+
+    /* Main Workspace Layout */
+    .app-shell {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 235px 1fr;
+      gap: 24px;
+      align-items: start;
+      transition: padding 0.25s var(--ease-out-expo), gap 0.25s var(--ease-out-expo);
+    }
+
+    /* Left Category Variety Sidebar (No counts, no profile card) */
+    .sidebar {
+      position: sticky;
+      top: 78px;
+    }
+
+    .sidebar-panel {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .sidebar-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 8px;
+    }
+
+    .category-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .category-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.24s var(--ease-out-expo);
+    }
+
+    .category-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-primary);
+      transform: translateX(3px);
+    }
+
+    .category-btn.active {
+      background: linear-gradient(135deg, rgba(229, 193, 123, 0.18), rgba(94, 234, 212, 0.08));
+      border-color: var(--border-gold);
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    /* Main Content Column */
+    .main-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .discovery-box {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Search Bar + Dropdown */
+    .search-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 12px 16px;
+      transition: all 0.25s var(--ease-out-expo);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 193, 123, 0.14);
+    }
+
+    .search-icon {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text-secondary);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      font-size: 12px;
+    }
+    .search-clear-btn.visible {
+      display: grid;
+    }
+
+    .search-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.65);
+      z-index: 45;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.99);
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-out-expo), transform 0.22s var(--ease-out-expo);
+      max-height: min(58dvh, 410px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .search-dropdown.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .sd-section {
+      margin-bottom: 12px;
+    }
+    .sd-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .sd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .recent-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .recent-chip:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .suggestion-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 9px;
+    }
+
+    .suggestion-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .suggestion-item:hover {
+      background: rgba(229, 193, 123, 0.08);
+      border-color: var(--border-gold);
+    }
+    .suggestion-thumb {
+      width: 42px;
+      height: 42px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .suggestion-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .suggestion-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+    .suggestion-add {
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(229, 193, 123, 0.16);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .suggestion-add:hover {
+      background: var(--gold);
+      color: #0b0e18;
+    }
+
+    /* Filters Bar Directly Below Search */
+    .filters-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface-glass);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out-expo);
+      user-select: none;
+    }
+    .filter-pill:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: var(--text-primary);
+    }
+    .filter-pill.active {
+      background: linear-gradient(135deg, rgba(229, 193, 123, 0.2), rgba(94, 234, 212, 0.1));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .diet-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+    .diet-veg { background: var(--veg-green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.55); }
+    .diet-nonveg { background: var(--nonveg-red); box-shadow: 0 0 8px rgba(239, 68, 68, 0.55); }
+
+    .filter-badge-count {
+      background: var(--gold);
+      color: #090d16;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .clear-filters-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .clear-filters-btn.visible {
+      display: inline-flex;
+    }
+
+    /* Independently Scrollable Filter Dropdown */
+    .filter-dropdown-anchor {
+      position: relative;
+    }
+
+    .filter-dropdown-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      width: min(420px, calc(100vw - 36px));
+      max-height: min(60dvh, 430px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      background: var(--surface-elevated);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72);
+      z-index: 50;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-out-expo), transform 0.24s var(--ease-out-expo);
+    }
+
+    .filter-dropdown-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .filter-dropdown-panel::-webkit-scrollbar,
+    .search-dropdown::-webkit-scrollbar,
+    .drawer-body::-webkit-scrollbar {
+      width: 6px;
+    }
+    .filter-dropdown-panel::-webkit-scrollbar-thumb,
+    .search-dropdown::-webkit-scrollbar-thumb,
+    .drawer-body::-webkit-scrollbar-thumb {
+      background: rgba(229, 193, 123, 0.35);
+      border-radius: 999px;
+    }
+
+    .fd-body {
+      padding: 16px 16px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fd-group-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .fd-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .fd-opt-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .fd-opt-btn:hover {
+      border-color: rgba(255, 255, 255, 0.24);
+      color: var(--text-primary);
+    }
+    .fd-opt-btn.selected {
+      background: rgba(229, 193, 123, 0.18);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .fd-sticky-footer {
+      position: sticky;
+      bottom: 0;
+      background: rgba(18, 24, 38, 0.98);
+      border-top: 1px solid var(--border-subtle);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fd-reset-link {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fd-done-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090d16;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Recommended Cafes Strip */
+    .cafe-strip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      overflow-x: auto;
+      padding: 8px 13px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      scrollbar-width: none;
+    }
+    .cafe-strip::-webkit-scrollbar { display: none; }
+
+    .cafe-strip-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .cafe-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .cafe-chip:hover { border-color: var(--cyan); color: var(--text-primary); }
+    .cafe-chip.active {
+      background: rgba(94, 234, 212, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    /* Hero Banner */
+    .hero-banner { padding: 6px 2px 2px; }
+    .hero-headline {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(20px, 2.7vw, 30px);
+      font-weight: 700;
+      line-height: 1.22;
+      color: var(--text-primary);
+    }
+    .hero-headline span { color: var(--gold-bright); }
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Menu Cards Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 18px;
+    }
+
+    .dish-card {
+      background: var(--surface-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.34s var(--ease-out-expo), border-color 0.34s, box-shadow 0.34s;
+      animation: cardFadeUp 0.42s var(--ease-out-expo) both;
+    }
+
+    @keyframes cardFadeUp {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dish-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+    }
+
+    .dish-media {
+      position: relative;
+      height: 186px;
+      overflow: hidden;
+      background: #0d1320;
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-out-expo);
+    }
+    .dish-card:hover .dish-img { transform: scale(1.06); }
+
+    .dish-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13, 18, 30, 0.85) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    .dish-badges-top {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      right: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 2;
+    }
+
+    .diet-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(9, 13, 22, 0.82);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .diet-badge span { width: 10px; height: 10px; border-radius: 50%; }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9, 13, 22, 0.82);
+      border: 1px solid var(--border-gold);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold-bright);
+    }
+
+    .dish-cafe-tag {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      z-index: 2;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: var(--cyan);
+    }
+
+    .dish-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 7px;
+    }
+
+    .dish-title { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+    .dish-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.45; flex: 1; }
+
+    .dish-footer {
+      margin-top: 8px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price-rupee { font-size: 15.5px; font-weight: 700; color: var(--text-primary); }
+    .price-credits { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--gold); }
+
+    .add-btn {
+      padding: 8px 15px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      border: none;
+      color: #090d16;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring);
+    }
+    .add-btn:hover { transform: scale(1.05); }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(229, 193, 123, 0.16);
+      border: 1px solid var(--gold);
+      border-radius: 11px;
+      padding: 5px 10px;
+    }
+    .qty-stepper button {
+      background: transparent;
+      border: none;
+      color: var(--gold-bright);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 20px;
+      height: 20px;
+    }
+    .qty-stepper span { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; }
+
+    /* Sections & Cards */
+    .view-section { display: none; animation: cardFadeUp 0.32s var(--ease-out-expo) both; }
+    .view-section.active { display: block; }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--surface-glass);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 20px;
+    }
+    .empty-state h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 8px; }
+    .empty-state p { color: var(--text-secondary); font-size: 13.5px; margin-bottom: 14px; }
+
+    /* Floating Bottom Cart Bar */
+    .floating-cart-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 76px;
+      transform: translate(-50%, 22px);
+      width: min(620px, calc(100vw - 28px));
+      background: linear-gradient(135deg, rgba(16, 27, 36, 0.96), rgba(29, 19, 48, 0.96));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      z-index: 43;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.32s var(--ease-out-expo);
+    }
+    .floating-cart-bar.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+
+    /* Persistent 5-Tab Bottom Navigation Dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(540px, calc(100vw - 20px));
+      background: rgba(11, 15, 25, 0.9);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 6px 8px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+      z-index: 48;
+    }
+
+    .dock-tab {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out-expo);
+    }
+    .dock-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
+    .dock-tab.active { color: var(--gold-bright); background: rgba(229, 193, 123, 0.14); }
+    .dock-icon { font-size: 15px; }
+
+    .dock-badge {
+      position: absolute;
+      top: 3px;
+      right: 18%;
+      background: var(--gold);
+      color: #090d16;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      display: none;
+    }
+    .dock-badge.visible { display: inline-block; }
+
+    /* Backdrop & Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 14, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .slide-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(410px, 100vw);
+      background: #0d121f;
+      border-left: 1px solid var(--border-gold);
+      z-index: 65;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.32s var(--ease-out-expo);
+    }
+    .slide-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-title { font-family: 'Cinzel', serif; font-size: 17px; color: var(--gold-bright); }
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(9, 13, 22, 0.94);
+    }
+
+    /* Profile Edit Modal */
+    .modal-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -46%) scale(0.96);
+      width: min(400px, calc(100vw - 28px));
+      background: #101726;
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease-out-expo);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .modal-box.open {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
+    }
+    .field-group { margin-bottom: 13px; }
+    .field-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .field-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field-input:focus { border-color: var(--gold); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      background: rgba(15, 23, 38, 0.96);
+      border: 1px solid var(--cyan);
+      color: var(--text-primary);
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      z-index: 80;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: all 0.25s var(--ease-out-expo);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Orientation & Viewport Adaptive Rules */
+    @media (max-width: 880px) and (orientation: portrait) {
+      .app-shell {
+        grid-template-columns: 1fr;
+        padding: 16px 14px;
+        gap: 16px;
+      }
+      .sidebar { position: static; }
+      .category-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      .category-list::-webkit-scrollbar { display: none; }
+      .category-btn { width: auto; white-space: nowrap; }
+      .menu-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    }
+
+    @media (max-height: 540px) and (orientation: landscape) {
+      body { padding-bottom: 84px; }
+      .topbar { padding: 8px 18px; }
+      .app-shell {
+        grid-template-columns: 195px 1fr;
+        padding: 12px 18px;
+        gap: 16px;
+      }
+      .sidebar { top: 62px; }
+      .dish-media { height: 145px; }
+      .floating-cart-bar { bottom: 64px; padding: 8px 14px; }
+      .bottom-dock { padding: 4px 6px; border-radius: 16px; }
+      .dock-tab { padding: 5px 2px; font-size: 10px; }
+    }
+
+    @media (max-width: 540px) {
+      .topbar { padding: 10px 14px; }
+      .brand-title { font-size: 17px; letter-spacing: 0.12em; }
+      .user-edit-hint { display: none; }
+      .menu-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hud-corner hud-tl"></div>
+  <div class="hud-corner hud-tr"></div>
+  <div class="hud-corner hud-bl"></div>
+  <div class="hud-corner hud-br"></div>
+
+  <!-- Top Navigation Header with Editable User Badge -->
+  <header class="topbar">
+    <div class="brand-group" onclick="switchDockTab('home')">
+      <div class="brand-emblem">M</div>
+      <div class="brand-title">MUNCHO</div>
+    </div>
+
+    <button class="user-badge-btn" onclick="openProfileModal()" title="Edit your profile">
+      <div class="user-avatar-circle">👤</div>
+      <div class="user-badge-text">
+        <span class="user-badge-name" id="headerUserName">Aarav Sharma</span>
+        <span class="user-badge-sub" id="headerUserMeta">@aarav • Pass #4821</span>
+      </div>
+      <span class="user-edit-hint">✎ Edit</span>
+    </button>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="app-shell">
+    <!-- Left Category Variety Sidebar Only -->
+    <aside class="sidebar">
+      <div class="sidebar-panel">
+        <div class="sidebar-label">Cafe Variety</div>
+        <div class="category-list" id="categoryList"></div>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <main class="main-stage">
+      <section class="view-section active" id="view-home">
+        <div class="discovery-box">
+          <!-- Search Bar -->
+          <div class="search-wrapper" id="searchWrapper">
+            <div class="search-input-box">
+              <span class="search-icon">⌕</span>
+              <input
+                type="text"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search dishes, burgers, sourdough, coffees, or cafes..."
+                autocomplete="off"
+              />
+              <button class="search-clear-btn" id="searchClearBtn" title="Clear search">✕</button>
+            </div>
+            <div class="search-dropdown" id="searchDropdown"></div>
+          </div>
+
+          <!-- Filters Bar Directly Below Search -->
+          <div class="filters-toolbar" id="filtersToolbar">
+            <button class="filter-pill" id="quickVegBtn" onclick="toggleQuickDiet('veg')">
+              <span class="diet-dot diet-veg"></span> Veg
+            </button>
+            <button class="filter-pill" id="quickNonVegBtn" onclick="toggleQuickDiet('non-veg')">
+              <span class="diet-dot diet-nonveg"></span> Non-Veg
+            </button>
+            <button class="filter-pill" id="quickRatingBtn" onclick="toggleQuickRating()">
+              ★ Rating 4.5+
+            </button>
+
+            <div class="filter-dropdown-anchor" id="filterDropdownAnchor">
+              <button class="filter-pill" id="filterDropdownToggle">
+                <span>Filters ▾</span>
+                <span class="filter-badge-count" id="activeFilterCount" style="display:none;">0</span>
+              </button>
+
+              <div class="filter-dropdown-panel" id="filterDropdownPanel">
+                <div class="fd-body">
+                  <div>
+                    <div class="fd-group-title">Dietary Preference</div>
+                    <div class="fd-options" id="fdDietOptions">
+                      <button class="fd-opt-btn" data-diet="all" onclick="setDietFilter('all')">All Items</button>
+                      <button class="fd-opt-btn" data-diet="veg" onclick="setDietFilter('veg')">● Pure Veg</button>
+                      <button class="fd-opt-btn" data-diet="non-veg" onclick="setDietFilter('non-veg')">● Non-Veg</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="fd-group-title">Price Range</div>
+                    <div class="fd-options" id="fdPriceOptions">
+                      <button class="fd-opt-btn" data-price="all" onclick="setPriceFilter('all')">Any Price</button>
+                      <button class="fd-opt-btn" data-price="under300" onclick="setPriceFilter('under300')">Under ₹300</button>
+                      <button class="fd-opt-btn" data-price="300to400" onclick="setPriceFilter('300to400')">₹300 – ₹400</button>
+                      <button class="fd-opt-btn" data-price="above400" onclick="setPriceFilter('above400')">₹400+</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="fd-group-title">Minimum Rating</div>
+                    <div class="fd-options" id="fdRatingOptions">
+                      <button class="fd-opt-btn" data-rating="0" onclick="setRatingFilter(0)">All Ratings</button>
+                      <button class="fd-opt-btn" data-rating="4.5" onclick="setRatingFilter(4.5)">4.5 ★ &amp; above</button>
+                      <button class="fd-opt-btn" data-rating="4.8" onclick="setRatingFilter(4.8)">4.8 ★ Top Tier</button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="fd-group-title">Partner Cafe</div>
+                    <div class="fd-options" id="fdCafeOptions"></div>
+                  </div>
+
+                  <div>
+                    <div class="fd-group-title">Sort By</div>
+                    <div class="fd-options" id="fdSortOptions">
+                      <button class="fd-opt-btn" data-sort="rating" onclick="setSortOption('rating')">Top Rated</button>
+                      <button class="fd-opt-btn" data-sort="price-asc" onclick="setSortOption('price-asc')">Price: Low to High</button>
+                      <button class="fd-opt-btn" data-sort="price-desc" onclick="setSortOption('price-desc')">Price: High to Low</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fd-sticky-footer">
+                  <button class="fd-reset-link" onclick="clearAllFilters()">Clear All Filters</button>
+                  <button class="fd-done-btn" onclick="closeFilterDropdown()">Apply &amp; Close</button>
+                </div>
+              </div>
+            </div>
+
+            <button class="clear-filters-btn" id="clearAllFiltersBtn" onclick="clearAllFilters()">
+              ✕ Clear All Filters
+            </button>
+          </div>
+
+          <!-- Recommended Cafes Strip -->
+          <div class="cafe-strip" id="cafeStrip">
+            <span class="cafe-strip-label">Recommended Cafes:</span>
+          </div>
+        </div>
+
+        <div class="hero-banner">
+          <h1 class="hero-headline">THE ALL-DAY CAFE MEMBERSHIP // <span>EVERY MEAL &amp; SIP.</span></h1>
+          <p class="hero-sub" id="gridContextLabel">Showing Top-Rated All-Day Cafe Picks</p>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </section>
+
+      <section class="view-section" id="view-cafes">
+        <div class="hero-banner" style="margin-bottom:14px;">
+          <h2 class="hero-headline">PARTNER <span>CAFES</span></h2>
+          <p class="hero-sub">Browse all partner kitchens and espresso bars.</p>
+        </div>
+        <div class="section-grid" id="cafesDirectoryGrid"></div>
+      </section>
+
+      <section class="view-section" id="view-orders">
+        <div class="hero-banner" style="margin-bottom:14px;">
+          <h2 class="hero-headline">PREVIOUS <span>ORDERS</span></h2>
+          <p class="hero-sub">Reorder any past meal or beverage with one tap.</p>
+        </div>
+        <div class="section-grid" id="ordersHistoryGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Bottom Cart Bar -->
+  <div class="floating-cart-bar" id="floatingCartBar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span style="font-size:18px;">🛍️</span>
+      <div>
+        <div style="font-size:13.5px;font-weight:700;color:var(--text-primary);" id="fcbSummary">0 Items in Cart</div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);" id="fcbCredits">0 Credits</div>
+      </div>
+    </div>
+    <button class="add-btn" onclick="openDrawer('cart')">View Cart</button>
+  </div>
+
+  <!-- Persistent 5-Tab Bottom Navigation Dock -->
+  <nav class="bottom-dock" aria-label="Primary Navigation">
+    <button class="dock-tab active" data-tab="home" onclick="switchDockTab('home')">
+      <span class="dock-icon">⌂</span>
+      <span>Home</span>
+    </button>
+    <button class="dock-tab" data-tab="cafes" onclick="switchDockTab('cafes')">
+      <span class="dock-icon">✦</span>
+      <span>Cafes</span>
+    </button>
+    <button class="dock-tab" data-tab="profile" onclick="openProfileModal()">
+      <span class="dock-icon">👤</span>
+      <span>Profile</span>
+    </button>
+    <button class="dock-tab" data-tab="cart" onclick="openDrawer('cart')">
+      <span class="dock-badge" id="dockCartBadge">0</span>
+      <span class="dock-icon">🛒</span>
+      <span>Cart</span>
+    </button>
+    <button class="dock-tab" data-tab="orders" onclick="switchDockTab('orders')">
+      <span class="dock-icon">🧾</span>
+      <span>Orders</span>
+    </button>
+  </nav>
+
+  <!-- Backdrop -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeOverlays()"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="slide-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2 class="drawer-title">🛒 YOUR CART</h2>
+      <button class="drawer-close" onclick="closeOverlays()">✕</button>
+    </div>
+    <div class="drawer-body" id="cartDrawerItems"></div>
+    <div class="drawer-footer">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;color:var(--text-secondary);">
+        <span>Total</span>
+        <span id="cartTotalRupees" style="color:var(--text-primary);font-weight:700;">₹0</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:13px;color:var(--gold);">
+        <span>Credits</span>
+        <span id="cartTotalCredits" style="font-family:'JetBrains Mono',monospace;font-weight:700;">0 Credits</span>
+      </div>
+      <button class="add-btn" style="width:100%;" onclick="placeOrder()">Place Order</button>
+    </div>
+  </aside>
+
+  <!-- Editable User Profile Modal -->
+  <div class="modal-box" id="profileModal">
+    <div class="drawer-header" style="padding:0 0 14px;margin-bottom:14px;">
+      <h2 class="drawer-title">👤 EDIT PROFILE</h2>
+      <button class="drawer-close" onclick="closeOverlays()">✕</button>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="editNameInput">DISPLAY NAME</label>
+      <input class="field-input" type="text" id="editNameInput" />
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="editHandleInput">HANDLE</label>
+      <input class="field-input" type="text" id="editHandleInput" />
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="editPassInput">PASS ID</label>
+      <input class="field-input" type="text" id="editPassInput" />
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
+      <button class="filter-pill" onclick="closeOverlays()">Cancel</button>
+      <button class="add-btn" onclick="saveProfile()">Save Changes</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const MENU_ITEMS = [
+      {
+        id: 'truffle-avocado-sourdough',
+        name: 'Truffle Avocado Sourdough',
+        category: 'Breakfast & Brunch',
+        diet: 'veg',
+        price: 340,
+        credits: 85,
+        rating: 4.9,
+        cafe: 'Brew & Bean',
+        topPick: true,
+        desc: 'Charred country sourdough layered with Hass avocado, soft poached egg, microgreens, and shaved black truffle.',
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'smoked-chicken-burger',
+        name: 'Smoked Chicken Brioche Burger',
+        category: 'Burgers',
+        diet: 'non-veg',
+        price: 420,
+        credits: 105,
+        rating: 4.8,
+        cafe: 'Jaipur Roastery Co.',
+        topPick: true,
+        desc: 'Hickory-smoked grilled chicken breast, aged cheddar, caramelized onions, and chipotle aioli on toasted brioche.',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'saffron-pesto-rigatoni',
+        name: 'Saffron Pesto Rigatoni',
+        category: 'Main Course',
+        diet: 'veg',
+        price: 390,
+        credits: 98,
+        rating: 4.9,
+        cafe: 'Sage & Steam',
+        topPick: true,
+        desc: 'Bronze-die rigatoni tossed in sweet basil pesto, toasted pine nuts, saffron cream, and aged parmesan.',
+        image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'artisan-club-panini',
+        name: 'Artisan Grilled Club Panini',
+        category: 'Sandwiches',
+        diet: 'non-veg',
+        price: 360,
+        credits: 90,
+        rating: 4.7,
+        cafe: 'The Artisan Roast',
+        topPick: false,
+        desc: 'Pressed rosemary focaccia with herb-roasted chicken, crispy turkey bacon, heirloom tomato, and pesto mayo.',
+        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'belgian-lava-tart',
+        name: 'Belgian Chocolate Lava Tart',
+        category: 'Desserts',
+        diet: 'veg',
+        price: 290,
+        credits: 73,
+        rating: 4.9,
+        cafe: 'Sage & Steam',
+        topPick: true,
+        desc: '70% single-origin dark chocolate ganache tart with a molten center, sea salt flakes, and vanilla bean.',
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'matcha-cloud-latte',
+        name: 'Matcha Cloud Latte',
+        category: 'Beverages',
+        diet: 'veg',
+        price: 260,
+        credits: 65,
+        rating: 4.8,
+        cafe: 'Brew & Bean',
+        topPick: true,
+        desc: 'Ceremonial Uji matcha whisked over chilled oat milk and topped with velvety sweet cream microfoam.',
+        image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'iced-lavender-cold-brew',
+        name: 'Iced Lavender Cold Brew',
+        category: 'Beverages',
+        diet: 'veg',
+        price: 250,
+        credits: 63,
+        rating: 4.6,
+        cafe: 'Jaipur Roastery Co.',
+        topPick: false,
+        desc: '18-hour slow-steeped Arabica cold brew infused with organic culinary lavender syrup.',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85'
+      },
+      {
+        id: 'wild-mushroom-bruschetta',
+        name: 'Wild Mushroom & Ricotta Bruschetta',
+        category: 'Breakfast & Brunch',
+        diet: 'veg',
+        price: 310,
+        credits: 78,
+        rating: 4.7,
+        cafe: 'The Artisan Roast',
+        topPick: false,
+        desc: 'Garlic-rubbed ciabatta topped with whipped lemon ricotta, thyme-roasted wild mushrooms, and aged balsamic.',
+        image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=85'
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'All Items', icon: '✦' },
+      { id: 'Breakfast & Brunch', icon: '🍳' },
+      { id: 'Main Course', icon: '🍝' },
+      { id: 'Burgers', icon: '🍔' },
+      { id: 'Sandwiches', icon: '🥪' },
+      { id: 'Desserts', icon: '🍰' },
+      { id: 'Beverages', icon: '☕' }
+    ];
+
+    const PARTNER_CAFES = [
+      { name: 'Brew & Bean', area: 'C-Scheme', distance: '0.4 km', rating: '4.9', specialty: 'Artisan Brunch & Matcha Bar' },
+      { name: 'Sage & Steam', area: 'Civil Lines', distance: '1.2 km', rating: '4.8', specialty: 'Handcrafted Pastas & Patisserie' },
+      { name: 'Jaipur Roastery Co.', area: 'Bani Park', distance: '1.5 km', rating: '4.9', specialty: 'Small-Batch Roasts & Burgers' },
+      { name: 'The Artisan Roast', area: 'Malviya Nagar', distance: '2.1 km', rating: '4.7', specialty: 'Wood-Fired Focaccia & Espresso' }
+    ];
+
+    const state = {
+      profile: {
+        name: 'Aarav Sharma',
+        handle: 'aarav',
+        passId: '#4821'
+      },
+      category: 'All Items',
+      searchQuery: '',
+      recentSearches: ['Truffle Sourdough', 'Burger', 'Matcha'],
+      diet: 'all',
+      priceRange: 'all',
+      minRating: 0,
+      cafe: 'all',
+      sortBy: 'rating',
+      cart: {},
+      orders: [
+        {
+          id: 'ORD-8841',
+          cafe: 'Brew & Bean',
+          date: 'Today, 10:15 AM',
+          items: [{ id: 'truffle-avocado-sourdough', qty: 1 }, { id: 'matcha-cloud-latte', qty: 1 }],
+          totalRupees: 600,
+          totalCredits: 150,
+          status: 'Completed'
+        }
+      ]
+    };
+
+    function init() {
+      syncProfileUI();
+      renderCategories();
+      renderCafeStrip();
+      renderFilterCafeOptions();
+      renderCafesDirectory();
+      renderOrdersHistory();
+      syncFilterUI();
+      renderMenuGrid();
+      setupEventListeners();
+    }
+
+    // Profile Edit Helpers
+    function syncProfileUI() {
+      document.getElementById('headerUserName').textContent = state.profile.name;
+      const cleanHandle = state.profile.handle.replace(/^@+/, '');
+      const cleanPass = state.profile.passId.startsWith('#') ? state.profile.passId : `#${state.profile.passId}`;
+      document.getElementById('headerUserMeta').textContent = `@${cleanHandle} • Pass ${cleanPass}`;
+    }
+
+    function openProfileModal() {
+      closeOverlays();
+      document.getElementById('editNameInput').value = state.profile.name;
+      document.getElementById('editHandleInput').value = state.profile.handle;
+      document.getElementById('editPassInput').value = state.profile.passId;
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function saveProfile() {
+      const nameVal = document.getElementById('editNameInput').value.trim();
+      const handleVal = document.getElementById('editHandleInput').value.trim().replace(/^@+/, '');
+      const passVal = document.getElementById('editPassInput').value.trim();
+      if (nameVal) state.profile.name = nameVal;
+      if (handleVal) state.profile.handle = handleVal;
+      if (passVal) state.profile.passId = passVal.startsWith('#') ? passVal : `#${passVal}`;
+      syncProfileUI();
+      closeOverlays();
+      showToast('Profile updated');
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('categoryList');
+      container.innerHTML = CATEGORIES.map(cat => `
+        <button class="category-btn ${state.category === cat.id ? 'active' : ''}" onclick="selectCategory('${cat.id}')">
+          <span>${cat.icon}</span>
+          <span>${cat.id}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(catId) {
+      state.category = catId;
+      renderCategories();
+      renderMenuGrid();
+      switchDockTab('home');
+    }
+
+    function renderCafeStrip() {
+      const strip = document.getElementById('cafeStrip');
+      const chips = PARTNER_CAFES.map(c => `
+        <button class="cafe-chip ${state.cafe === c.name ? 'active' : ''}" onclick="toggleCafeFilter('${c.name}')">
+          <span>${c.name}</span>
+          <span style="color:var(--gold);">★ ${c.rating}</span>
+          <span style="opacity:0.65;">• ${c.distance}</span>
+        </button>
+      `).join('');
+      strip.innerHTML = `<span class="cafe-strip-label">Recommended Cafes:</span>${chips}`;
+    }
+
+    function renderFilterCafeOptions() {
+      const container = document.getElementById('fdCafeOptions');
+      const allBtn = `<button class="fd-opt-btn ${state.cafe === 'all' ? 'selected' : ''}" data-cafe="all" onclick="setCafeFilter('all')">All Cafes</button>`;
+      const cafeBtns = PARTNER_CAFES.map(c => `
+        <button class="fd-opt-btn ${state.cafe === c.name ? 'selected' : ''}" data-cafe="${c.name}" onclick="setCafeFilter('${c.name}')">${c.name}</button>
+      `).join('');
+      container.innerHTML = allBtn + cafeBtns;
+    }
+
+    function getFilteredItems() {
+      let items = MENU_ITEMS.filter(item => {
+        if (state.category !== 'All Items' && item.category !== state.category) return false;
+        if (state.diet !== 'all' && item.diet !== state.diet) return false;
+        if (state.priceRange === 'under300' && item.price >= 300) return false;
+        if (state.priceRange === '300to400' && (item.price < 300 || item.price > 400)) return false;
+        if (state.priceRange === 'above400' && item.price <= 400) return false;
+        if (state.minRating > 0 && item.rating < state.minRating) return false;
+        if (state.cafe !== 'all' && item.cafe !== state.cafe) return false;
+        if (state.searchQuery.trim()) {
+          const q = state.searchQuery.toLowerCase();
+          const hay = `${item.name} ${item.category} ${item.cafe} ${item.desc}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === 'rating') items.sort((a, b) => b.rating - a.rating);
+      else if (state.sortBy === 'price-asc') items.sort((a, b) => a.price - b.price);
+      else if (state.sortBy === 'price-desc') items.sort((a, b) => b.price - a.price);
+      return items;
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById('menuGrid');
+      const items = getFilteredItems();
+      document.getElementById('gridContextLabel').textContent = state.category === 'All Items'
+        ? 'Showing Top-Rated All-Day Cafe Picks'
+        : `Exploring ${state.category}`;
+
+      if (!items.length) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No Matching Cafe Dishes</h3>
+            <p>Try clearing active filters or searching another dish.</p>
+            <button class="add-btn" onclick="clearAllFilters()">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map((item, idx) => {
+        const qty = state.cart[item.id] || 0;
+        const dietColor = item.diet === 'veg' ? 'var(--veg-green)' : 'var(--nonveg-red)';
+        return `
+          <article class="dish-card" style="animation-delay:${Math.min(idx * 45, 260)}ms">
+            <div class="dish-media">
+              <img class="dish-img" src="${item.image}" alt="${item.name}" loading="lazy" />
+              <div class="dish-badges-top">
+                <div class="diet-badge">
+                  <span style="background:${dietColor};box-shadow:0 0 8px ${dietColor};"></span>
+                </div>
+                <div class="rating-pill">★ ${item.rating.toFixed(1)}</div>
+              </div>
+              <div class="dish-cafe-tag">📍 ${item.cafe}</div>
+            </div>
+            <div class="dish-body">
+              <h3 class="dish-title">${item.name}</h3>
+              <p class="dish-desc">${item.desc}</p>
+              <div class="dish-footer">
+                <div>
+                  <div class="price-rupee">₹${item.price}</div>
+                  <div class="price-credits">${item.credits} Credits</div>
+                </div>
+                ${qty === 0
+                  ? `<button class="add-btn" onclick="updateCart('${item.id}', 1)">+ ADD</button>`
+                  : `<div class="qty-stepper">
+                      <button onclick="updateCart('${item.id}', -1)">−</button>
+                      <span>${qty}</span>
+                      <button onclick="updateCart('${item.id}', 1)">+</button>
+                    </div>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleQuickDiet(diet) {
+      state.diet = state.diet === diet ? 'all' : diet;
+      syncFilterUI();
+      renderMenuGrid();
+    }
+
+    function toggleQuickRating() {
+      state.minRating = state.minRating === 4.5 ? 0 : 4.5;
+      syncFilterUI();
+      renderMenuGrid();
+    }
+
+    function setDietFilter(diet) { state.diet = diet; syncFilterUI(); renderMenuGrid(); }
+    function setPriceFilter(range) { state.priceRange = range; syncFilterUI(); renderMenuGrid(); }
+    function setRatingFilter(rating) { state.minRating = rating; syncFilterUI(); renderMenuGrid(); }
+    function setCafeFilter(cafe) { state.cafe = cafe; syncFilterUI(); renderMenuGrid(); }
+    function toggleCafeFilter(cafe) { state.cafe = state.cafe === cafe ? 'all' : cafe; syncFilterUI(); renderMenuGrid(); }
+    function setSortOption(sort) { state.sortBy = sort; syncFilterUI(); renderMenuGrid(); }
+
+    function clearAllFilters() {
+      state.diet = 'all';
+      state.priceRange = 'all';
+      state.minRating = 0;
+      state.cafe = 'all';
+      state.sortBy = 'rating';
+      state.searchQuery = '';
+      state.category = 'All Items';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClearBtn').classList.remove('visible');
+      renderCategories();
+      syncFilterUI();
+      renderMenuGrid();
+      showToast('All filters reset');
+    }
+
+    function syncFilterUI() {
+      document.getElementById('quickVegBtn').classList.toggle('active', state.diet === 'veg');
+      document.getElementById('quickNonVegBtn').classList.toggle('active', state.diet === 'non-veg');
+      document.getElementById('quickRatingBtn').classList.toggle('active', state.minRating >= 4.5);
+
+      document.querySelectorAll('#fdDietOptions .fd-opt-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.diet === state.diet));
+      document.querySelectorAll('#fdPriceOptions .fd-opt-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.price === state.priceRange));
+      document.querySelectorAll('#fdRatingOptions .fd-opt-btn').forEach(btn => btn.classList.toggle('selected', Number(btn.dataset.rating) === state.minRating));
+      document.querySelectorAll('#fdCafeOptions .fd-opt-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.cafe === state.cafe));
+      document.querySelectorAll('#fdSortOptions .fd-opt-btn').forEach(btn => btn.classList.toggle('selected', btn.dataset.sort === state.sortBy));
+
+      renderCafeStrip();
+
+      let activeCount = 0;
+      if (state.diet !== 'all') activeCount++;
+      if (state.priceRange !== 'all') activeCount++;
+      if (state.minRating > 0) activeCount++;
+      if (state.cafe !== 'all') activeCount++;
+      if (state.sortBy !== 'rating') activeCount++;
+
+      const badge = document.getElementById('activeFilterCount');
+      const clearBtn = document.getElementById('clearAllFiltersBtn');
+      const toggleBtn = document.getElementById('filterDropdownToggle');
+
+      clearBtn.classList.toggle('visible', activeCount > 0 || state.searchQuery.trim() !== '');
+      if (activeCount > 0) {
+        badge.textContent = activeCount;
+        badge.style.display = 'inline-block';
+        toggleBtn.classList.add('active');
+      } else {
+        badge.style.display = 'none';
+        toggleBtn.classList.remove('active');
+      }
+    }
+
+    function closeFilterDropdown() {
+      document.getElementById('filterDropdownPanel').classList.remove('open');
+    }
+
+    function renderSearchDropdown() {
+      const dropdown = document.getElementById('searchDropdown');
+      const q = state.searchQuery.trim().toLowerCase();
+      let html = '';
+
+      if (state.recentSearches.length > 0) {
+        html += `
+          <div class="sd-section">
+            <div class="sd-header">
+              <span>Recent Searches</span>
+              <span style="cursor:pointer;color:var(--gold);" onclick="clearRecentSearches()">Clear</span>
+            </div>
+            <div class="recent-chips">
+              ${state.recentSearches.map((term, i) => `
+                <div class="recent-chip" onclick="applySearchTerm('${term.replace(/'/g, "\\'")}')">
+                  <span>🕒 ${term}</span>
+                  <span onclick="event.stopPropagation();removeRecentSearch(${i})">✕</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      const matches = q
+        ? MENU_ITEMS.filter(item => `${item.name} ${item.category} ${item.cafe}`.toLowerCase().includes(q)).slice(0, 4)
+        : MENU_ITEMS.filter(item => item.topPick).slice(0, 4);
+
+      const list = matches.length ? matches : MENU_ITEMS.filter(item => item.topPick).slice(0, 4);
+      const heading = q && matches.length ? 'Related Matches' : 'Recommended in Top Picks';
+
+      html += `
+        <div class="sd-section">
+          <div class="sd-header"><span>${heading}</span></div>
+          <div class="suggestion-grid">
+            ${list.map(item => `
+              <div class="suggestion-item" onclick="applySearchTerm('${item.name.replace(/'/g, "\\'")}')">
+                <img class="suggestion-thumb" src="${item.image}" alt="${item.name}" />
+                <div style="flex:1;min-width:0;">
+                  <div class="suggestion-name">${item.name}</div>
+                  <div class="suggestion-meta">${item.cafe} • ₹${item.price}</div>
+                </div>
+                <button class="suggestion-add" onclick="event.stopPropagation();updateCart('${item.id}', 1)">+ ADD</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      dropdown.innerHTML = html;
+    }
+
+    function applySearchTerm(term) {
+      const input = document.getElementById('searchInput');
+      input.value = term;
+      state.searchQuery = term;
+      document.getElementById('searchClearBtn').classList.add('visible');
+      addRecentSearch(term);
+      document.getElementById('searchDropdown').classList.remove('open');
+      syncFilterUI();
+      renderMenuGrid();
+    }
+
+    function addRecentSearch(term) {
+      const clean = term.trim();
+      if (!clean) return;
+      state.recentSearches = [clean, ...state.recentSearches.filter(t => t.toLowerCase() !== clean.toLowerCase())].slice(0, 5);
+    }
+
+    function removeRecentSearch(i) { state.recentSearches.splice(i, 1); renderSearchDropdown(); }
+    function clearRecentSearches() { state.recentSearches = []; renderSearchDropdown(); }
+
+    function updateCart(itemId, delta) {
+      const next = (state.cart[itemId] || 0) + delta;
+      if (next <= 0) delete state.cart[itemId];
+      else {
+        state.cart[itemId] = next;
+        if (delta > 0) {
+          const item = MENU_ITEMS.find(i => i.id === itemId);
+          if (item) showToast(`Added ${item.name}`);
+        }
+      }
+      renderMenuGrid();
+      syncCartUI();
+    }
+
+    function syncCartUI() {
+      const entries = Object.entries(state.cart);
+      let totalQty = 0, totalRupees = 0, totalCredits = 0;
+
+      entries.forEach(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        if (item) {
+          totalQty += qty;
+          totalRupees += item.price * qty;
+          totalCredits += item.credits * qty;
+        }
+      });
+
+      const fcb = document.getElementById('floatingCartBar');
+      const badge = document.getElementById('dockCartBadge');
+
+      if (totalQty > 0) {
+        fcb.classList.add('visible');
+        document.getElementById('fcbSummary').textContent = `${totalQty} Item${totalQty > 1 ? 's' : ''} • ₹${totalRupees}`;
+        document.getElementById('fcbCredits').textContent = `${totalCredits} Credits`;
+        badge.textContent = totalQty;
+        badge.classList.add('visible');
+      } else {
+        fcb.classList.remove('visible');
+        badge.classList.remove('visible');
+      }
+
+      const drawerItems = document.getElementById('cartDrawerItems');
+      if (!entries.length) {
+        drawerItems.innerHTML = `<div class="empty-state"><h3>Your Cart is Empty</h3><p>Add dishes or drinks from the menu to get started.</p></div>`;
+      } else {
+        drawerItems.innerHTML = entries.map(([id, qty]) => {
+          const item = MENU_ITEMS.find(i => i.id === id);
+          return `
+            <div class="info-card" style="flex-direction:row;align-items:center;gap:12px;padding:12px;">
+              <img src="${item.image}" alt="${item.name}" style="width:54px;height:54px;border-radius:11px;object-fit:cover;" />
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:13.5px;font-weight:700;">${item.name}</div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">₹${item.price} • ${item.credits} Credits</div>
+              </div>
+              <div class="qty-stepper">
+                <button onclick="updateCart('${item.id}', -1)">−</button>
+                <span>${qty}</span>
+                <button onclick="updateCart('${item.id}', 1)">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('cartTotalRupees').textContent = `₹${totalRupees}`;
+      document.getElementById('cartTotalCredits').textContent = `${totalCredits} Credits`;
+    }
+
+    function placeOrder() {
+      const entries = Object.entries(state.cart);
+      if (!entries.length) return;
+      let totalRupees = 0, totalCredits = 0;
+      const itemsList = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(i => i.id === id);
+        totalRupees += item.price * qty;
+        totalCredits += item.credits * qty;
+        return { id, qty };
+      });
+      const first = MENU_ITEMS.find(i => i.id === itemsList[0].id);
+      state.orders.unshift({
+        id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+        cafe: first ? first.cafe : 'Brew & Bean',
+        date: 'Just now',
+        items: itemsList,
+        totalRupees,
+        totalCredits,
+        status: 'Confirmed'
+      });
+      state.cart = {};
+      syncCartUI();
+      renderMenuGrid();
+      renderOrdersHistory();
+      closeOverlays();
+      switchDockTab('orders');
+      showToast('Order placed!');
+    }
+
+    function renderCafesDirectory() {
+      document.getElementById('cafesDirectoryGrid').innerHTML = PARTNER_CAFES.map(c => `
+        <div class="info-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cyan);">${c.area} • ${c.distance}</span>
+            <span class="rating-pill">★ ${c.rating}</span>
+          </div>
+          <h3 style="font-size:17px;color:var(--gold-bright);">${c.name}</h3>
+          <p style="font-size:13px;color:var(--text-secondary);">${c.specialty}</p>
+          <button class="add-btn" style="margin-top:6px;align-self:flex-start;" onclick="setCafeFilter('${c.name}');switchDockTab('home');">
+            View Menu →
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderOrdersHistory() {
+      document.getElementById('ordersHistoryGrid').innerHTML = state.orders.map(ord => {
+        const names = ord.items.map(it => {
+          const found = MENU_ITEMS.find(m => m.id === it.id);
+          return `${it.qty}× ${found ? found.name : it.id}`;
+        }).join(', ');
+        return `
+          <div class="info-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);">${ord.id} • ${ord.cafe}</span>
+              <span style="font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(94,234,212,0.14);color:var(--cyan);">${ord.status}</span>
+            </div>
+            <div style="font-size:13.5px;font-weight:600;">${names}</div>
+            <div style="font-size:12px;color:var(--text-secondary);">${ord.date} • ₹${ord.totalRupees} • ${ord.totalCredits} Credits</div>
+            <button class="filter-pill" style="align-self:flex-start;margin-top:4px;border-color:var(--gold);color:var(--gold-bright);" onclick="reorder('${ord.id}')">
+              ↻ Reorder
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function reorder(orderId) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.items.forEach(it => { state.cart[it.id] = (state.cart[it.id] || 0) + it.qty; });
+      syncCartUI();
+      renderMenuGrid();
+      switchDockTab('home');
+      showToast('Added previous order items to cart');
+    }
+
+    function switchDockTab(tabName) {
+      closeOverlays();
+      document.querySelectorAll('.dock-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.add('active');
+    }
+
+    function openDrawer(type) {
+      closeOverlays();
+      document.getElementById('drawerBackdrop').classList.add('open');
+      if (type === 'cart') document.getElementById('cartDrawer').classList.add('open');
+    }
+
+    function closeOverlays() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.getElementById('profileModal').classList.remove('open');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function setupEventListeners() {
+      const searchInput = document.getElementById('searchInput');
+      const searchDropdown = document.getElementById('searchDropdown');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+      const filterToggle = document.getElementById('filterDropdownToggle');
+      const filterPanel = document.getElementById('filterDropdownPanel');
+
+      searchInput.addEventListener('focus', () => {
+        closeFilterDropdown();
+        renderSearchDropdown();
+        searchDropdown.classList.add('open');
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        searchClearBtn.classList.toggle('visible', state.searchQuery.length > 0);
+        renderSearchDropdown();
+        searchDropdown.classList.add('open');
+        syncFilterUI();
+        renderMenuGrid();
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && state.searchQuery.trim()) {
+          addRecentSearch(state.searchQuery);
+          searchDropdown.classList.remove('open');
+        }
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        state.searchQuery = '';
+        searchClearBtn.classList.remove('visible');
+        renderSearchDropdown();
+        syncFilterUI();
+        renderMenuGrid();
+      });
+
+      filterToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        searchDropdown.classList.remove('open');
+        filterPanel.classList.toggle('open');
+      });
+
+      filterPanel.addEventListener('click', (e) => e.stopPropagation());
+
+      document.addEventListener('click', (e) => {
+        if (!document.getElementById('searchWrapper').contains(e.target)) searchDropdown.classList.remove('open');
+        if (!document.getElementById('filterDropdownAnchor').contains(e.target)) closeFilterDropdown();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
