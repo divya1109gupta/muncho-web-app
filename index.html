@@ -188,7 +188,7 @@
       transition: padding 0.25s var(--ease-out-expo), gap 0.25s var(--ease-out-expo);
     }
 
-    /* Left Category Variety Sidebar (No counts, no profile card) */
+    /* Left Category Variety Sidebar */
     .sidebar {
       position: sticky;
       top: 78px;
@@ -1557,7 +1557,6 @@
       setupEventListeners();
     }
 
-    // Profile Edit Helpers
     function syncProfileUI() {
       document.getElementById('headerUserName').textContent = state.profile.name;
       const cleanHandle = state.profile.handle.replace(/^@+/, '');
