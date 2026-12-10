@@ -16,11 +16,12 @@
       --surface-card: rgba(18, 24, 38, 0.86);
       --surface-elevated: rgba(24, 31, 49, 0.96);
       --border-subtle: rgba(255, 255, 255, 0.09);
-      --border-gold: rgba(229, 193, 123, 0.42);
+      --border-gold: rgba(229, 193, 123, 0.45);
       --border-cyan: rgba(94, 234, 212, 0.35);
       --border-violet: rgba(167, 139, 250, 0.35);
       --gold: #e5c17b;
       --gold-bright: #f5d89a;
+      --gold-deep: #b3873a;
       --cyan: #5eead4;
       --violet: #a78bfa;
       --veg-green: #22c55e;
@@ -29,6 +30,7 @@
       --text-secondary: #94a3b8;
       --text-muted: #64748b;
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-royal: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
@@ -254,7 +256,7 @@
     .main-stage {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
       min-width: 0;
     }
 
@@ -354,12 +356,8 @@
       pointer-events: auto;
     }
 
-    .sd-section {
-      margin-bottom: 12px;
-    }
-    .sd-section:last-child {
-      margin-bottom: 0;
-    }
+    .sd-section { margin-bottom: 12px; }
+    .sd-section:last-child { margin-bottom: 0; }
 
     .sd-header {
       display: flex;
@@ -373,11 +371,7 @@
       margin-bottom: 8px;
     }
 
-    .recent-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+    .recent-chips { display: flex; flex-wrap: wrap; gap: 7px; }
 
     .recent-chip {
       display: inline-flex;
@@ -392,10 +386,7 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .recent-chip:hover {
-      border-color: var(--gold);
-      color: var(--gold-bright);
-    }
+    .recent-chip:hover { border-color: var(--gold); color: var(--gold-bright); }
 
     .suggestion-grid {
       display: grid;
@@ -414,29 +405,10 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .suggestion-item:hover {
-      background: rgba(229, 193, 123, 0.08);
-      border-color: var(--border-gold);
-    }
-    .suggestion-thumb {
-      width: 42px;
-      height: 42px;
-      border-radius: 9px;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
-    .suggestion-name {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .suggestion-meta {
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
+    .suggestion-item:hover { background: rgba(229, 193, 123, 0.08); border-color: var(--border-gold); }
+    .suggestion-thumb { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; flex-shrink: 0; }
+    .suggestion-name { font-size: 12.5px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .suggestion-meta { font-size: 11px; color: var(--text-secondary); }
     .suggestion-add {
       padding: 5px 9px;
       border-radius: 8px;
@@ -447,10 +419,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .suggestion-add:hover {
-      background: var(--gold);
-      color: #0b0e18;
-    }
+    .suggestion-add:hover { background: var(--gold); color: #0b0e18; }
 
     /* Filters Bar Directly Below Search */
     .filters-toolbar {
@@ -476,22 +445,14 @@
       transition: all 0.22s var(--ease-out-expo);
       user-select: none;
     }
-    .filter-pill:hover {
-      border-color: rgba(255, 255, 255, 0.24);
-      color: var(--text-primary);
-    }
+    .filter-pill:hover { border-color: rgba(255, 255, 255, 0.24); color: var(--text-primary); }
     .filter-pill.active {
       background: linear-gradient(135deg, rgba(229, 193, 123, 0.2), rgba(94, 234, 212, 0.1));
       border-color: var(--gold);
       color: var(--gold-bright);
     }
 
-    .diet-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 2px;
-      display: inline-block;
-    }
+    .diet-dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
     .diet-veg { background: var(--veg-green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.55); }
     .diet-nonveg { background: var(--nonveg-red); box-shadow: 0 0 8px rgba(239, 68, 68, 0.55); }
 
@@ -517,14 +478,10 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .clear-filters-btn.visible {
-      display: inline-flex;
-    }
+    .clear-filters-btn.visible { display: inline-flex; }
 
     /* Independently Scrollable Filter Dropdown */
-    .filter-dropdown-anchor {
-      position: relative;
-    }
+    .filter-dropdown-anchor { position: relative; }
 
     .filter-dropdown-panel {
       position: absolute;
@@ -556,9 +513,7 @@
 
     .filter-dropdown-panel::-webkit-scrollbar,
     .search-dropdown::-webkit-scrollbar,
-    .drawer-body::-webkit-scrollbar {
-      width: 6px;
-    }
+    .drawer-body::-webkit-scrollbar { width: 6px; }
     .filter-dropdown-panel::-webkit-scrollbar-thumb,
     .search-dropdown::-webkit-scrollbar-thumb,
     .drawer-body::-webkit-scrollbar-thumb {
@@ -566,13 +521,7 @@
       border-radius: 999px;
     }
 
-    .fd-body {
-      padding: 16px 16px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .fd-body { padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 14px; }
     .fd-group-title {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
@@ -581,13 +530,7 @@
       color: var(--gold);
       margin-bottom: 8px;
     }
-
-    .fd-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
-
+    .fd-options { display: flex; flex-wrap: wrap; gap: 7px; }
     .fd-opt-btn {
       padding: 7px 12px;
       border-radius: 10px;
@@ -599,10 +542,7 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .fd-opt-btn:hover {
-      border-color: rgba(255, 255, 255, 0.24);
-      color: var(--text-primary);
-    }
+    .fd-opt-btn:hover { border-color: rgba(255, 255, 255, 0.24); color: var(--text-primary); }
     .fd-opt-btn.selected {
       background: rgba(229, 193, 123, 0.18);
       border-color: var(--gold);
@@ -691,18 +631,284 @@
       font-weight: 600;
     }
 
-    /* Hero Banner */
-    .hero-banner { padding: 6px 2px 2px; }
+    /* ============================================================
+       ROYAL TOP-RATED SWIPE SHOWCASE CAROUSEL
+    ============================================================ */
+    .royal-showcase {
+      position: relative;
+      border-radius: 24px;
+      padding: 20px 20px 18px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(229, 193, 123, 0.16), transparent 52%),
+        radial-gradient(circle at 12% 88%, rgba(167, 139, 250, 0.16), transparent 55%),
+        linear-gradient(145deg, rgba(16, 22, 36, 0.92), rgba(24, 15, 42, 0.92));
+      border: 1px solid var(--border-gold);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(245, 216, 154, 0.25);
+      overflow: hidden;
+    }
+
+    .royal-showcase::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
+    }
+
+    .royal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .royal-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .royal-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .royal-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(18px, 2.3vw, 24px);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+    }
+    .royal-heading span {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .royal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .royal-arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(229, 193, 123, 0.12);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-spring);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .royal-arrow-btn:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #090d16;
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(229, 193, 123, 0.42);
+    }
+    .royal-arrow-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Swipe Track with Smooth Royal Snap & Depth Transition */
+    .royal-viewport {
+      position: relative;
+      overflow: hidden;
+      border-radius: 18px;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none;
+    }
+    .royal-viewport:active {
+      cursor: grabbing;
+    }
+
+    .royal-track {
+      display: flex;
+      transition: transform 0.62s var(--ease-royal);
+      will-change: transform;
+    }
+    .royal-track.dragging {
+      transition: none;
+    }
+
+    .royal-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      padding: 2px;
+      transition: opacity 0.55s var(--ease-royal), transform 0.55s var(--ease-royal);
+      opacity: 0.45;
+      transform: scale(0.96);
+    }
+    .royal-slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .royal-card {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      min-height: 245px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(11, 15, 26, 0.88);
+      border: 1px solid rgba(229, 193, 123, 0.32);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .royal-card-media {
+      position: relative;
+      overflow: hidden;
+      min-height: 210px;
+    }
+    .royal-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-royal);
+      pointer-events: none;
+    }
+    .royal-slide.is-active .royal-card-img {
+      transform: scale(1.03);
+    }
+    .royal-card-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 55%, rgba(11, 15, 26, 0.96) 100%);
+      pointer-events: none;
+    }
+
+    .royal-crown-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(9, 13, 22, 0.86);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--gold);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--gold-bright);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .royal-card-content {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .royal-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--cyan);
+    }
+
+    .royal-dish-name {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(18px, 2vw, 23px);
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.25;
+      margin-top: 4px;
+    }
+
+    .royal-dish-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .royal-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(229, 193, 123, 0.2);
+    }
+
+    .royal-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 13px;
+      padding: 0 4px;
+    }
+
+    .royal-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .royal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-royal);
+    }
+    .royal-dot.active {
+      width: 26px;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+      box-shadow: 0 0 12px rgba(229, 193, 123, 0.55);
+    }
+
+    .royal-swipe-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* Section Header for Full Menu */
+    .hero-banner { padding: 4px 2px 0; }
     .hero-headline {
       font-family: 'Cinzel', serif;
-      font-size: clamp(20px, 2.7vw, 30px);
+      font-size: clamp(18px, 2.3vw, 25px);
       font-weight: 700;
       line-height: 1.22;
       color: var(--text-primary);
     }
     .hero-headline span { color: var(--gold-bright); }
     .hero-sub {
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 13px;
       color: var(--text-secondary);
     }
@@ -1120,6 +1326,11 @@
       }
       .category-list::-webkit-scrollbar { display: none; }
       .category-btn { width: auto; white-space: nowrap; }
+      .royal-card { grid-template-columns: 1fr; }
+      .royal-card-media { height: 190px; }
+      .royal-card-media::after {
+        background: linear-gradient(to top, rgba(11, 15, 26, 0.96) 0%, transparent 55%);
+      }
       .menu-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
     }
 
@@ -1132,6 +1343,8 @@
         gap: 16px;
       }
       .sidebar { top: 62px; }
+      .royal-card { min-height: 185px; }
+      .royal-card-content { padding: 14px 16px; }
       .dish-media { height: 145px; }
       .floating-cart-bar { bottom: 64px; padding: 8px 14px; }
       .bottom-dock { padding: 4px 6px; border-radius: 16px; }
@@ -1142,6 +1355,8 @@
       .topbar { padding: 10px 14px; }
       .brand-title { font-size: 17px; letter-spacing: 0.12em; }
       .user-edit-hint { display: none; }
+      .royal-showcase { padding: 14px; }
+      .royal-card-content { padding: 16px; }
       .menu-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -1171,7 +1386,7 @@
 
   <!-- Main Workspace -->
   <div class="app-shell">
-    <!-- Left Category Variety Sidebar Only -->
+    <!-- Left Category Variety Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-panel">
         <div class="sidebar-label">Cafe Variety</div>
@@ -1280,9 +1495,33 @@
           </div>
         </div>
 
+        <!-- ROYAL TOP-RATED SWIPE SHOWCASE CAROUSEL -->
+        <section class="royal-showcase" aria-label="Royal Top-Rated Selections">
+          <div class="royal-header">
+            <div class="royal-title-wrap">
+              <div class="royal-eyebrow">♛ ROYAL CURATION // TOP RATED</div>
+              <h2 class="royal-heading">SIGNATURE <span>ROYAL PICKS</span></h2>
+            </div>
+            <div class="royal-nav-group">
+              <button class="royal-arrow-btn" id="royalPrevBtn" onclick="stepRoyalSlide(-1)" aria-label="Previous top-rated dish">←</button>
+              <button class="royal-arrow-btn" id="royalNextBtn" onclick="stepRoyalSlide(1)" aria-label="Next top-rated dish">→</button>
+            </div>
+          </div>
+
+          <div class="royal-viewport" id="royalViewport">
+            <div class="royal-track" id="royalTrack"></div>
+          </div>
+
+          <div class="royal-controls-bar">
+            <div class="royal-dots" id="royalDots"></div>
+            <div class="royal-swipe-hint">⇄ SWIPE LEFT OR RIGHT</div>
+          </div>
+        </section>
+
+        <!-- Full All-Day Cafe Menu Grid -->
         <div class="hero-banner">
-          <h1 class="hero-headline">THE ALL-DAY CAFE MEMBERSHIP // <span>EVERY MEAL &amp; SIP.</span></h1>
-          <p class="hero-sub" id="gridContextLabel">Showing Top-Rated All-Day Cafe Picks</p>
+          <h1 class="hero-headline">ALL-DAY CAFE <span>COLLECTION</span></h1>
+          <p class="hero-sub" id="gridContextLabel">Explore every signature meal, burger, dessert &amp; brew</p>
         </div>
 
         <div class="menu-grid" id="menuGrid"></div>
@@ -1405,20 +1644,7 @@
         cafe: 'Brew & Bean',
         topPick: true,
         desc: 'Charred country sourdough layered with Hass avocado, soft poached egg, microgreens, and shaved black truffle.',
-        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=800&q=85'
-      },
-      {
-        id: 'smoked-chicken-burger',
-        name: 'Smoked Chicken Brioche Burger',
-        category: 'Burgers',
-        diet: 'non-veg',
-        price: 420,
-        credits: 105,
-        rating: 4.8,
-        cafe: 'Jaipur Roastery Co.',
-        topPick: true,
-        desc: 'Hickory-smoked grilled chicken breast, aged cheddar, caramelized onions, and chipotle aioli on toasted brioche.',
-        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85'
+        image: 'https://images.unsplash.com/photo-1525351484163-7529414342d8?auto=format&fit=crop&w=900&q=85'
       },
       {
         id: 'saffron-pesto-rigatoni',
@@ -1431,20 +1657,7 @@
         cafe: 'Sage & Steam',
         topPick: true,
         desc: 'Bronze-die rigatoni tossed in sweet basil pesto, toasted pine nuts, saffron cream, and aged parmesan.',
-        image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=800&q=85'
-      },
-      {
-        id: 'artisan-club-panini',
-        name: 'Artisan Grilled Club Panini',
-        category: 'Sandwiches',
-        diet: 'non-veg',
-        price: 360,
-        credits: 90,
-        rating: 4.7,
-        cafe: 'The Artisan Roast',
-        topPick: false,
-        desc: 'Pressed rosemary focaccia with herb-roasted chicken, crispy turkey bacon, heirloom tomato, and pesto mayo.',
-        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=85'
+        image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?auto=format&fit=crop&w=900&q=85'
       },
       {
         id: 'belgian-lava-tart',
@@ -1457,7 +1670,20 @@
         cafe: 'Sage & Steam',
         topPick: true,
         desc: '70% single-origin dark chocolate ganache tart with a molten center, sea salt flakes, and vanilla bean.',
-        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85'
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'smoked-chicken-burger',
+        name: 'Smoked Chicken Brioche Burger',
+        category: 'Burgers',
+        diet: 'non-veg',
+        price: 420,
+        credits: 105,
+        rating: 4.8,
+        cafe: 'Jaipur Roastery Co.',
+        topPick: true,
+        desc: 'Hickory-smoked grilled chicken breast, aged cheddar, caramelized onions, and chipotle aioli on toasted brioche.',
+        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85'
       },
       {
         id: 'matcha-cloud-latte',
@@ -1470,20 +1696,20 @@
         cafe: 'Brew & Bean',
         topPick: true,
         desc: 'Ceremonial Uji matcha whisked over chilled oat milk and topped with velvety sweet cream microfoam.',
-        image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=800&q=85'
+        image: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=900&q=85'
       },
       {
-        id: 'iced-lavender-cold-brew',
-        name: 'Iced Lavender Cold Brew',
-        category: 'Beverages',
-        diet: 'veg',
-        price: 250,
-        credits: 63,
-        rating: 4.6,
-        cafe: 'Jaipur Roastery Co.',
+        id: 'artisan-club-panini',
+        name: 'Artisan Grilled Club Panini',
+        category: 'Sandwiches',
+        diet: 'non-veg',
+        price: 360,
+        credits: 90,
+        rating: 4.7,
+        cafe: 'The Artisan Roast',
         topPick: false,
-        desc: '18-hour slow-steeped Arabica cold brew infused with organic culinary lavender syrup.',
-        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=85'
+        desc: 'Pressed rosemary focaccia with herb-roasted chicken, crispy turkey bacon, heirloom tomato, and pesto mayo.',
+        image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=900&q=85'
       },
       {
         id: 'wild-mushroom-bruschetta',
@@ -1496,7 +1722,20 @@
         cafe: 'The Artisan Roast',
         topPick: false,
         desc: 'Garlic-rubbed ciabatta topped with whipped lemon ricotta, thyme-roasted wild mushrooms, and aged balsamic.',
-        image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=800&q=85'
+        image: 'https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=900&q=85'
+      },
+      {
+        id: 'iced-lavender-cold-brew',
+        name: 'Iced Lavender Cold Brew',
+        category: 'Beverages',
+        diet: 'veg',
+        price: 250,
+        credits: 63,
+        rating: 4.6,
+        cafe: 'Jaipur Roastery Co.',
+        topPick: false,
+        desc: '18-hour slow-steeped Arabica cold brew infused with organic culinary lavender syrup.',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85'
       }
     ];
 
@@ -1523,6 +1762,7 @@
         handle: 'aarav',
         passId: '#4821'
       },
+      royalIndex: 0,
       category: 'All Items',
       searchQuery: '',
       recentSearches: ['Truffle Sourdough', 'Burger', 'Matcha'],
@@ -1545,18 +1785,153 @@
       ]
     };
 
+    const ROYAL_ITEMS = MENU_ITEMS.filter(item => item.rating >= 4.8);
+
     function init() {
       syncProfileUI();
       renderCategories();
       renderCafeStrip();
       renderFilterCafeOptions();
+      renderRoyalCarousel();
       renderCafesDirectory();
       renderOrdersHistory();
       syncFilterUI();
       renderMenuGrid();
+      setupRoyalSwipe();
       setupEventListeners();
     }
 
+    // Royal Top-Rated Swipe Showcase
+    function renderRoyalCarousel() {
+      const track = document.getElementById('royalTrack');
+      const dots = document.getElementById('royalDots');
+
+      track.innerHTML = ROYAL_ITEMS.map((item, idx) => {
+        const qty = state.cart[item.id] || 0;
+        const dietColor = item.diet === 'veg' ? 'var(--veg-green)' : 'var(--nonveg-red)';
+        return `
+          <div class="royal-slide ${idx === state.royalIndex ? 'is-active' : ''}" data-index="${idx}">
+            <div class="royal-card">
+              <div class="royal-card-media">
+                <img class="royal-card-img" src="${item.image}" alt="${item.name}" />
+                <div class="royal-crown-tag">♛ ROYAL RANK #0${idx + 1} • ★ ${item.rating.toFixed(1)}</div>
+              </div>
+              <div class="royal-card-content">
+                <div>
+                  <div class="royal-meta-row">
+                    <span>📍 ${item.cafe} • ${item.category}</span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;color:var(--text-secondary);">
+                      <span style="width:8px;height:8px;border-radius:50%;background:${dietColor};display:inline-block;"></span>
+                      ${item.diet === 'veg' ? 'VEG' : 'NON-VEG'}
+                    </span>
+                  </div>
+                  <h3 class="royal-dish-name">${item.name}</h3>
+                  <p class="royal-dish-desc">${item.desc}</p>
+                </div>
+                <div class="royal-card-footer">
+                  <div>
+                    <div class="price-rupee" style="font-size:18px;">₹${item.price}</div>
+                    <div class="price-credits">${item.credits} Credits</div>
+                  </div>
+                  ${qty === 0
+                    ? `<button class="add-btn" onclick="updateCart('${item.id}', 1)">+ ADD TO ORDER</button>`
+                    : `<div class="qty-stepper">
+                        <button onclick="updateCart('${item.id}', -1)">−</button>
+                        <span>${qty}</span>
+                        <button onclick="updateCart('${item.id}', 1)">+</button>
+                      </div>`
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      dots.innerHTML = ROYAL_ITEMS.map((_, idx) => `
+        <button class="royal-dot ${idx === state.royalIndex ? 'active' : ''}" onclick="goToRoyalSlide(${idx})" aria-label="Go to slide ${idx + 1}"></button>
+      `).join('');
+
+      updateRoyalPosition();
+    }
+
+    function updateRoyalPosition() {
+      const track = document.getElementById('royalTrack');
+      track.style.transform = `translate3d(-${state.royalIndex * 100}%, 0, 0)`;
+
+      document.querySelectorAll('.royal-slide').forEach((slide, idx) => {
+        slide.classList.toggle('is-active', idx === state.royalIndex);
+      });
+      document.querySelectorAll('.royal-dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === state.royalIndex);
+      });
+    }
+
+    function stepRoyalSlide(delta) {
+      const total = ROYAL_ITEMS.length;
+      state.royalIndex = (state.royalIndex + delta + total) % total;
+      updateRoyalPosition();
+    }
+
+    function goToRoyalSlide(idx) {
+      state.royalIndex = idx;
+      updateRoyalPosition();
+    }
+
+    function setupRoyalSwipe() {
+      const viewport = document.getElementById('royalViewport');
+      const track = document.getElementById('royalTrack');
+      let startX = 0;
+      let currentX = 0;
+      let isDragging = false;
+
+      const onStart = (clientX) => {
+        isDragging = true;
+        startX = clientX;
+        currentX = clientX;
+        track.classList.add('dragging');
+      };
+
+      const onMove = (clientX) => {
+        if (!isDragging) return;
+        currentX = clientX;
+        const deltaX = currentX - startX;
+        const width = viewport.offsetWidth || 1;
+        const offsetPct = (deltaX / width) * 100;
+        track.style.transform = `translate3d(${-(state.royalIndex * 100) + offsetPct}%, 0, 0)`;
+      };
+
+      const onEnd = () => {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('dragging');
+        const deltaX = currentX - startX;
+        const threshold = Math.min(70, (viewport.offsetWidth || 300) * 0.18);
+
+        if (deltaX < -threshold) {
+          stepRoyalSlide(1);
+        } else if (deltaX > threshold) {
+          stepRoyalSlide(-1);
+        } else {
+          updateRoyalPosition();
+        }
+      };
+
+      // Touch Swipe Support
+      viewport.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
+      viewport.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+      viewport.addEventListener('touchend', onEnd);
+
+      // Mouse Drag Swipe Support
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button')) return;
+        onStart(e.clientX);
+      });
+      window.addEventListener('mousemove', (e) => onMove(e.clientX));
+      window.addEventListener('mouseup', onEnd);
+    }
+
+    // Profile Edit Helpers
     function syncProfileUI() {
       document.getElementById('headerUserName').textContent = state.profile.name;
       const cleanHandle = state.profile.handle.replace(/^@+/, '');
@@ -1650,7 +2025,7 @@
       const grid = document.getElementById('menuGrid');
       const items = getFilteredItems();
       document.getElementById('gridContextLabel').textContent = state.category === 'All Items'
-        ? 'Showing Top-Rated All-Day Cafe Picks'
+        ? 'Explore every signature meal, burger, dessert & brew'
         : `Exploring ${state.category}`;
 
       if (!items.length) {
@@ -1858,6 +2233,7 @@
           if (item) showToast(`Added ${item.name}`);
         }
       }
+      renderRoyalCarousel();
       renderMenuGrid();
       syncCartUI();
     }
@@ -1938,6 +2314,7 @@
       });
       state.cart = {};
       syncCartUI();
+      renderRoyalCarousel();
       renderMenuGrid();
       renderOrdersHistory();
       closeOverlays();
@@ -1988,6 +2365,7 @@
       if (!ord) return;
       ord.items.forEach(it => { state.cart[it.id] = (state.cart[it.id] || 0) + it.qty; });
       syncCartUI();
+      renderRoyalCarousel();
       renderMenuGrid();
       switchDockTab('home');
       showToast('Added previous order items to cart');
@@ -2071,6 +2449,12 @@
       document.addEventListener('click', (e) => {
         if (!document.getElementById('searchWrapper').contains(e.target)) searchDropdown.classList.remove('open');
         if (!document.getElementById('filterDropdownAnchor').contains(e.target)) closeFilterDropdown();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (document.activeElement.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight') stepRoyalSlide(1);
+        if (e.key === 'ArrowLeft') stepRoyalSlide(-1);
       });
     }
 
