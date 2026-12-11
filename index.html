@@ -34,7 +34,7 @@
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -80,21 +80,22 @@
       z-index: 40;
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      background: rgba(9, 13, 22, 0.82);
+      background: rgba(9, 13, 22, 0.84);
       border-bottom: 1px solid var(--border-subtle);
       padding: 12px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       transition: padding 0.25s var(--ease-out-expo);
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .brand-emblem {
@@ -110,7 +111,7 @@
       color: var(--gold);
       background: radial-gradient(circle, rgba(229, 193, 123, 0.16), transparent 72%);
       box-shadow: 0 0 16px rgba(229, 193, 123, 0.22);
-      transition: transform 0.35s var(--ease-spring);
+      transition: transform 0.3s var(--ease-spring);
     }
     .brand-group:hover .brand-emblem {
       transform: scale(1.06) rotate(-4deg);
@@ -124,23 +125,28 @@
       color: var(--gold);
     }
 
-    /* Editable User Profile Badge (Top Right) */
+    /* Profile Pill (Top Right) — Edit Action Inside the Bar Only */
     .user-badge-btn {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 14px 6px 8px;
+      padding: 6px 10px 6px 8px;
       border-radius: 999px;
       background: linear-gradient(135deg, rgba(229, 193, 123, 0.14), rgba(167, 139, 250, 0.12));
       border: 1px solid var(--border-gold);
       color: var(--text-primary);
       cursor: pointer;
-      transition: all 0.25s var(--ease-out-expo);
+      max-width: min(330px, 64vw);
+      overflow: hidden;
+      transition: transform 0.22s var(--ease-out-expo), border-color 0.22s, box-shadow 0.22s;
     }
     .user-badge-btn:hover {
       border-color: var(--gold-bright);
       transform: translateY(-1px);
       box-shadow: 0 6px 20px rgba(229, 193, 123, 0.2);
+    }
+    .user-badge-btn:active {
+      transform: scale(0.98);
     }
 
     .user-avatar-circle {
@@ -151,7 +157,7 @@
       border: 1px solid var(--gold);
       display: grid;
       place-items: center;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--gold-bright);
       flex-shrink: 0;
     }
@@ -161,24 +167,51 @@
       flex-direction: column;
       align-items: flex-start;
       line-height: 1.15;
+      min-width: 0;
+      flex: 1;
     }
     .user-badge-name {
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
     .user-badge-sub {
       font-family: 'JetBrains Mono', monospace;
       font-size: 10px;
       color: var(--gold);
-    }
-    .user-edit-hint {
-      font-size: 11px;
-      color: var(--text-secondary);
-      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    /* Main Workspace Layout */
+    /* Inner Edit Pill Contained Inside the Profile Bar */
+    .user-edit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(229, 193, 123, 0.18);
+      border: 1px solid rgba(229, 193, 123, 0.42);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+    .user-badge-btn:hover .user-edit-pill {
+      background: var(--gold);
+      color: #090d16;
+    }
+
+    /* Main Workspace Layout (Default: Laptop / Landscape View) */
     .app-shell {
       max-width: 1400px;
       margin: 0 auto;
@@ -220,6 +253,7 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
+      scroll-behavior: smooth;
     }
 
     .category-btn {
@@ -236,7 +270,7 @@
       font-weight: 500;
       text-align: left;
       cursor: pointer;
-      transition: all 0.24s var(--ease-out-expo);
+      transition: transform 0.22s var(--ease-out-expo), background 0.22s, color 0.22s, border-color 0.22s;
     }
 
     .category-btn:hover {
@@ -344,7 +378,7 @@
       opacity: 0;
       transform: translateY(-8px) scale(0.99);
       pointer-events: none;
-      transition: opacity 0.22s var(--ease-out-expo), transform 0.22s var(--ease-out-expo);
+      transition: opacity 0.2s var(--ease-out-expo), transform 0.2s var(--ease-out-expo);
       max-height: min(58dvh, 410px);
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -442,7 +476,7 @@
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.22s var(--ease-out-expo);
+      transition: all 0.2s var(--ease-out-expo);
       user-select: none;
     }
     .filter-pill:hover { border-color: rgba(255, 255, 255, 0.24); color: var(--text-primary); }
@@ -502,7 +536,7 @@
       opacity: 0;
       transform: translateY(-10px) scale(0.98);
       pointer-events: none;
-      transition: opacity 0.24s var(--ease-out-expo), transform 0.24s var(--ease-out-expo);
+      transition: opacity 0.22s var(--ease-out-expo), transform 0.22s var(--ease-out-expo);
     }
 
     .filter-dropdown-panel.open {
@@ -590,6 +624,8 @@
       align-items: center;
       gap: 9px;
       overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x proximity;
       padding: 8px 13px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border-subtle);
@@ -620,10 +656,11 @@
       font-size: 12px;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s;
+      scroll-snap-align: start;
+      transition: transform 0.2s var(--ease-out-expo), border-color 0.2s, color 0.2s, background 0.2s;
       flex-shrink: 0;
     }
-    .cafe-chip:hover { border-color: var(--cyan); color: var(--text-primary); }
+    .cafe-chip:hover { border-color: var(--cyan); color: var(--text-primary); transform: translateY(-1px); }
     .cafe-chip.active {
       background: rgba(94, 234, 212, 0.14);
       border-color: var(--cyan);
@@ -633,11 +670,13 @@
 
     /* ============================================================
        ROYAL TOP-RATED SWIPE SHOWCASE CAROUSEL
+       - Equal-orientation full-bleed media frame (no blank space)
+       - Snappy, responsive swipe & scroll physics
     ============================================================ */
     .royal-showcase {
       position: relative;
       border-radius: 24px;
-      padding: 20px 20px 18px;
+      padding: 18px 18px 16px;
       background:
         radial-gradient(circle at 85% 15%, rgba(229, 193, 123, 0.16), transparent 52%),
         radial-gradient(circle at 12% 88%, rgba(167, 139, 250, 0.16), transparent 55%),
@@ -713,7 +752,7 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.28s var(--ease-spring);
+      transition: transform 0.2s var(--ease-spring), background 0.2s, color 0.2s, box-shadow 0.2s;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
     }
     .royal-arrow-btn:hover {
@@ -723,10 +762,10 @@
       box-shadow: 0 0 20px rgba(229, 193, 123, 0.42);
     }
     .royal-arrow-btn:active {
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
 
-    /* Swipe Track with Smooth Royal Snap & Depth Transition */
+    /* Swipe Track with Snappy Responsive Spring Physics */
     .royal-viewport {
       position: relative;
       overflow: hidden;
@@ -741,7 +780,8 @@
 
     .royal-track {
       display: flex;
-      transition: transform 0.62s var(--ease-royal);
+      align-items: stretch;
+      transition: transform 0.36s var(--ease-royal);
       will-change: transform;
     }
     .royal-track.dragging {
@@ -751,10 +791,10 @@
     .royal-slide {
       flex: 0 0 100%;
       width: 100%;
-      padding: 2px;
-      transition: opacity 0.55s var(--ease-royal), transform 0.55s var(--ease-royal);
-      opacity: 0.45;
-      transform: scale(0.96);
+      display: flex;
+      transition: opacity 0.32s var(--ease-royal), transform 0.36s var(--ease-royal);
+      opacity: 0.65;
+      transform: scale(0.975);
     }
     .royal-slide.is-active {
       opacity: 1;
@@ -762,26 +802,35 @@
     }
 
     .royal-card {
+      width: 100%;
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      min-height: 245px;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
       border-radius: 18px;
       overflow: hidden;
-      background: rgba(11, 15, 26, 0.88);
+      background: rgba(11, 15, 26, 0.9);
       border: 1px solid rgba(229, 193, 123, 0.32);
       box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
     }
 
+    /* Uniform Aspect Ratio & Full-Bleed Image Frame (No Empty Space) */
     .royal-card-media {
       position: relative;
-      overflow: hidden;
-      min-height: 210px;
-    }
-    .royal-card-img {
       width: 100%;
       height: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0d1320;
+    }
+    .royal-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
       object-fit: cover;
-      transition: transform 0.9s var(--ease-royal);
+      object-position: center;
+      transition: transform 0.55s var(--ease-royal);
       pointer-events: none;
     }
     .royal-slide.is-active .royal-card-img {
@@ -791,19 +840,19 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, transparent 55%, rgba(11, 15, 26, 0.96) 100%);
+      background: linear-gradient(90deg, transparent 62%, rgba(11, 15, 26, 0.92) 100%);
       pointer-events: none;
     }
 
     .royal-crown-tag {
       position: absolute;
-      top: 14px;
-      left: 14px;
+      top: 12px;
+      left: 12px;
       z-index: 2;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 12px;
+      padding: 5px 11px;
       border-radius: 999px;
       background: rgba(9, 13, 22, 0.86);
       backdrop-filter: blur(8px);
@@ -817,7 +866,7 @@
     }
 
     .royal-card-content {
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -865,7 +914,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 13px;
+      margin-top: 12px;
       padding: 0 4px;
     }
 
@@ -879,10 +928,10 @@
       width: 8px;
       height: 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       border: none;
       cursor: pointer;
-      transition: all 0.35s var(--ease-royal);
+      transition: width 0.28s var(--ease-royal), background 0.28s, box-shadow 0.28s;
     }
     .royal-dot.active {
       width: 26px;
@@ -913,7 +962,7 @@
       color: var(--text-secondary);
     }
 
-    /* Menu Cards Grid */
+    /* Menu Cards Grid with Scroll-Reveal Transitions */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
@@ -929,16 +978,17 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.34s var(--ease-out-expo), border-color 0.34s, box-shadow 0.34s;
-      animation: cardFadeUp 0.42s var(--ease-out-expo) both;
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      transition: transform 0.34s var(--ease-out-expo), opacity 0.34s var(--ease-out-expo), border-color 0.28s, box-shadow 0.28s;
     }
 
-    @keyframes cardFadeUp {
-      from { opacity: 0; transform: translateY(12px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .dish-card.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
-    .dish-card:hover {
+    .dish-card.in-view:hover {
       transform: translateY(-4px);
       border-color: var(--border-gold);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
@@ -946,7 +996,8 @@
 
     .dish-media {
       position: relative;
-      height: 186px;
+      width: 100%;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
       background: #0d1320;
     }
@@ -954,8 +1005,9 @@
     .dish-img {
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
-      transition: transform 0.55s var(--ease-out-expo);
+      transition: transform 0.45s var(--ease-out-expo);
     }
     .dish-card:hover .dish-img { transform: scale(1.06); }
 
@@ -1045,9 +1097,10 @@
       font-size: 12.5px;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.22s var(--ease-spring);
+      transition: transform 0.2s var(--ease-spring);
     }
     .add-btn:hover { transform: scale(1.05); }
+    .add-btn:active { transform: scale(0.95); }
 
     .qty-stepper {
       display: inline-flex;
@@ -1071,8 +1124,13 @@
     .qty-stepper span { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; }
 
     /* Sections & Cards */
-    .view-section { display: none; animation: cardFadeUp 0.32s var(--ease-out-expo) both; }
+    .view-section { display: none; animation: sectionReveal 0.28s var(--ease-out-expo) both; }
     .view-section.active { display: block; }
+
+    @keyframes sectionReveal {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .section-grid {
       display: grid;
@@ -1122,7 +1180,7 @@
       z-index: 43;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.32s var(--ease-out-expo);
+      transition: all 0.28s var(--ease-out-expo);
     }
     .floating-cart-bar.visible {
       opacity: 1;
@@ -1165,7 +1223,7 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.22s var(--ease-out-expo);
+      transition: all 0.2s var(--ease-out-expo);
     }
     .dock-tab:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.05); }
     .dock-tab.active { color: var(--gold-bright); background: rgba(229, 193, 123, 0.14); }
@@ -1194,7 +1252,7 @@
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
+      transition: opacity 0.22s;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
 
@@ -1210,7 +1268,7 @@
       display: flex;
       flex-direction: column;
       transform: translateX(100%);
-      transition: transform 0.32s var(--ease-out-expo);
+      transition: transform 0.28s var(--ease-out-expo);
     }
     .slide-drawer.open { transform: translateX(0); }
 
@@ -1262,7 +1320,7 @@
       z-index: 70;
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s var(--ease-out-expo);
+      transition: all 0.22s var(--ease-out-expo);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
     .modal-box.open {
@@ -1306,32 +1364,83 @@
       opacity: 0;
       transform: translateY(-8px);
       pointer-events: none;
-      transition: all 0.25s var(--ease-out-expo);
+      transition: all 0.22s var(--ease-out-expo);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Orientation & Viewport Adaptive Rules */
+    /* ============================================================
+       AUTOMATIC ORIENTATION & VIEWPORT ADAPTIVE RULES
+       - Laptop / Wide Landscape: 2-column workspace + equal 1:1 Royal card
+       - Mobile Portrait: Single-column vertical layout + horizontal category strip + equal 16:9 Royal media
+    ============================================================ */
+    @media (min-width: 881px) and (orientation: landscape) {
+      .app-shell {
+        grid-template-columns: 235px 1fr;
+        padding: 22px 24px;
+        gap: 24px;
+      }
+      .sidebar {
+        position: sticky;
+        top: 78px;
+      }
+      .category-list {
+        flex-direction: column;
+        overflow-x: visible;
+      }
+      .category-btn {
+        width: 100%;
+        white-space: normal;
+      }
+      .royal-card {
+        grid-template-columns: 1fr 1fr;
+      }
+      .royal-card-media {
+        aspect-ratio: 16 / 10;
+      }
+      .royal-card-media::after {
+        background: linear-gradient(90deg, transparent 62%, rgba(11, 15, 26, 0.92) 100%);
+      }
+    }
+
     @media (max-width: 880px) and (orientation: portrait) {
       .app-shell {
         grid-template-columns: 1fr;
         padding: 16px 14px;
         gap: 16px;
       }
-      .sidebar { position: static; }
+      .sidebar {
+        position: static;
+      }
       .category-list {
         flex-direction: row;
         overflow-x: auto;
+        scroll-snap-type: x proximity;
         padding-bottom: 4px;
         scrollbar-width: none;
       }
       .category-list::-webkit-scrollbar { display: none; }
-      .category-btn { width: auto; white-space: nowrap; }
-      .royal-card { grid-template-columns: 1fr; }
-      .royal-card-media { height: 190px; }
-      .royal-card-media::after {
-        background: linear-gradient(to top, rgba(11, 15, 26, 0.96) 0%, transparent 55%);
+      .category-btn {
+        width: auto;
+        white-space: nowrap;
+        flex-shrink: 0;
+        scroll-snap-align: start;
       }
-      .menu-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+      .category-btn:hover {
+        transform: translateY(-1px);
+      }
+      .royal-card {
+        grid-template-columns: 1fr;
+      }
+      .royal-card-media {
+        aspect-ratio: 16 / 9;
+        height: auto;
+      }
+      .royal-card-media::after {
+        background: linear-gradient(to top, rgba(11, 15, 26, 0.94) 0%, transparent 55%);
+      }
+      .menu-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      }
     }
 
     @media (max-height: 540px) and (orientation: landscape) {
@@ -1343,9 +1452,8 @@
         gap: 16px;
       }
       .sidebar { top: 62px; }
-      .royal-card { min-height: 185px; }
+      .royal-card-media { aspect-ratio: 16 / 10; }
       .royal-card-content { padding: 14px 16px; }
-      .dish-media { height: 145px; }
       .floating-cart-bar { bottom: 64px; padding: 8px 14px; }
       .bottom-dock { padding: 4px 6px; border-radius: 16px; }
       .dock-tab { padding: 5px 2px; font-size: 10px; }
@@ -1354,9 +1462,10 @@
     @media (max-width: 540px) {
       .topbar { padding: 10px 14px; }
       .brand-title { font-size: 17px; letter-spacing: 0.12em; }
-      .user-edit-hint { display: none; }
+      .user-badge-btn { padding: 5px 8px 5px 7px; gap: 7px; }
+      .user-edit-pill { padding: 3px 7px; font-size: 9.5px; }
       .royal-showcase { padding: 14px; }
-      .royal-card-content { padding: 16px; }
+      .royal-card-content { padding: 15px; }
       .menu-grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -1367,7 +1476,7 @@
   <div class="hud-corner hud-bl"></div>
   <div class="hud-corner hud-br"></div>
 
-  <!-- Top Navigation Header with Editable User Badge -->
+  <!-- Top Navigation Header with Editable User Badge (Edit Pill Inside Bar) -->
   <header class="topbar">
     <div class="brand-group" onclick="switchDockTab('home')">
       <div class="brand-emblem">M</div>
@@ -1380,7 +1489,7 @@
         <span class="user-badge-name" id="headerUserName">Aarav Sharma</span>
         <span class="user-badge-sub" id="headerUserMeta">@aarav • Pass #4821</span>
       </div>
-      <span class="user-edit-hint">✎ Edit</span>
+      <span class="user-edit-pill">✎ Edit</span>
     </button>
   </header>
 
@@ -1762,6 +1871,7 @@
         handle: 'aarav',
         passId: '#4821'
       },
+      viewMode: 'landscape-desktop',
       royalIndex: 0,
       category: 'All Items',
       searchQuery: '',
@@ -1786,8 +1896,10 @@
     };
 
     const ROYAL_ITEMS = MENU_ITEMS.filter(item => item.rating >= 4.8);
+    let cardObserver = null;
 
     function init() {
+      syncViewportOrientation();
       syncProfileUI();
       renderCategories();
       renderCafeStrip();
@@ -1799,6 +1911,40 @@
       renderMenuGrid();
       setupRoyalSwipe();
       setupEventListeners();
+      setupOrientationSync();
+    }
+
+    // Automatic Orientation & Viewport Mode Sync
+    function syncViewportOrientation() {
+      const isPortrait = window.matchMedia('(orientation: portrait)').matches;
+      const isNarrow = window.innerWidth <= 880;
+      const nextMode = (isPortrait && isNarrow) ? 'portrait-mobile' : 'landscape-desktop';
+      state.viewMode = nextMode;
+      document.documentElement.dataset.viewMode = nextMode;
+      document.documentElement.dataset.orientation = isPortrait ? 'portrait' : 'landscape';
+    }
+
+    function setupOrientationSync() {
+      const portraitQuery = window.matchMedia('(orientation: portrait)');
+      const narrowQuery = window.matchMedia('(max-width: 880px)');
+
+      const handleChange = () => {
+        syncViewportOrientation();
+        updateRoyalPosition();
+      };
+
+      if (portraitQuery.addEventListener) {
+        portraitQuery.addEventListener('change', handleChange);
+        narrowQuery.addEventListener('change', handleChange);
+      } else {
+        portraitQuery.addListener(handleChange);
+        narrowQuery.addListener(handleChange);
+      }
+
+      window.addEventListener('orientationchange', () => {
+        setTimeout(handleChange, 120);
+      });
+      window.addEventListener('resize', handleChange);
     }
 
     // Royal Top-Rated Swipe Showcase
@@ -1882,22 +2028,33 @@
       const viewport = document.getElementById('royalViewport');
       const track = document.getElementById('royalTrack');
       let startX = 0;
+      let startY = 0;
       let currentX = 0;
       let isDragging = false;
+      let isHorizontalLock = null;
 
-      const onStart = (clientX) => {
+      const onStart = (clientX, clientY) => {
         isDragging = true;
+        isHorizontalLock = null;
         startX = clientX;
+        startY = clientY;
         currentX = clientX;
         track.classList.add('dragging');
       };
 
-      const onMove = (clientX) => {
+      const onMove = (clientX, clientY) => {
         if (!isDragging) return;
+        const dx = clientX - startX;
+        const dy = clientY - startY;
+
+        if (isHorizontalLock === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+          isHorizontalLock = Math.abs(dx) >= Math.abs(dy);
+        }
+        if (!isHorizontalLock) return;
+
         currentX = clientX;
-        const deltaX = currentX - startX;
         const width = viewport.offsetWidth || 1;
-        const offsetPct = (deltaX / width) * 100;
+        const offsetPct = (dx / width) * 100;
         track.style.transform = `translate3d(${-(state.royalIndex * 100) + offsetPct}%, 0, 0)`;
       };
 
@@ -1905,8 +2062,12 @@
         if (!isDragging) return;
         isDragging = false;
         track.classList.remove('dragging');
+        if (!isHorizontalLock) {
+          updateRoyalPosition();
+          return;
+        }
         const deltaX = currentX - startX;
-        const threshold = Math.min(70, (viewport.offsetWidth || 300) * 0.18);
+        const threshold = Math.min(44, (viewport.offsetWidth || 300) * 0.12);
 
         if (deltaX < -threshold) {
           stepRoyalSlide(1);
@@ -1917,17 +2078,24 @@
         }
       };
 
-      // Touch Swipe Support
-      viewport.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), { passive: true });
-      viewport.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX), { passive: true });
+      // Responsive Touch Swipe Support
+      viewport.addEventListener('touchstart', (e) => {
+        const t = e.touches[0];
+        onStart(t.clientX, t.clientY);
+      }, { passive: true });
+      viewport.addEventListener('touchmove', (e) => {
+        const t = e.touches[0];
+        onMove(t.clientX, t.clientY);
+      }, { passive: true });
       viewport.addEventListener('touchend', onEnd);
+      viewport.addEventListener('touchcancel', onEnd);
 
       // Mouse Drag Swipe Support
       viewport.addEventListener('mousedown', (e) => {
         if (e.target.closest('button')) return;
-        onStart(e.clientX);
+        onStart(e.clientX, e.clientY);
       });
-      window.addEventListener('mousemove', (e) => onMove(e.clientX));
+      window.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
       window.addEventListener('mouseup', onEnd);
     }
 
@@ -2021,6 +2189,30 @@
       return items;
     }
 
+    function observeMenuCards() {
+      if (cardObserver) cardObserver.disconnect();
+      const cards = document.querySelectorAll('.dish-card');
+
+      if (!('IntersectionObserver' in window)) {
+        cards.forEach(c => c.classList.add('in-view'));
+        return;
+      }
+
+      cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            cardObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+      cards.forEach((card, idx) => {
+        card.style.transitionDelay = `${Math.min(idx * 35, 210)}ms`;
+        cardObserver.observe(card);
+      });
+    }
+
     function renderMenuGrid() {
       const grid = document.getElementById('menuGrid');
       const items = getFilteredItems();
@@ -2039,11 +2231,11 @@
         return;
       }
 
-      grid.innerHTML = items.map((item, idx) => {
+      grid.innerHTML = items.map(item => {
         const qty = state.cart[item.id] || 0;
         const dietColor = item.diet === 'veg' ? 'var(--veg-green)' : 'var(--nonveg-red)';
         return `
-          <article class="dish-card" style="animation-delay:${Math.min(idx * 45, 260)}ms">
+          <article class="dish-card">
             <div class="dish-media">
               <img class="dish-img" src="${item.image}" alt="${item.name}" loading="lazy" />
               <div class="dish-badges-top">
@@ -2075,6 +2267,8 @@
           </article>
         `;
       }).join('');
+
+      observeMenuCards();
     }
 
     function toggleQuickDiet(diet) {
